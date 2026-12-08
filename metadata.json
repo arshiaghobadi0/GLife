@@ -1,0 +1,6 @@
+{
+  "name": "GLife",
+  "description": "Turn daily habits and meaningful achievements into an exciting journey of growth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================================
+   GLife Semantic Theme Tokens — Light, Dark, AMOLED, and Liquid Glass
+   ========================================================================= */
+
+:root,
+[data-theme="light"] {
+  --gl-canvas: #f5f6f8;
+  --gl-canvas-gradient: none;
+  --gl-surface: #ffffff;
+  --gl-surface-muted: #f0f2f5;
+  --gl-surface-hover: #f8fafc;
+  --gl-border: #e3e7ee;
+  --gl-border-strong: #cbd2de;
+  --gl-text: #111827;
+  --gl-text-secondary: #4b5563;
+  --gl-text-muted: #6b7280;
+  --gl-accent: #059669;
+  --gl-accent-hover: #047857;
+  --gl-accent-soft: rgba(5, 150, 105, 0.1);
+  --gl-accent-ink: #ffffff;
+  --gl-coin: #b45309;
+  --gl-coin-soft: rgba(217, 119, 6, 0.12);
+  --gl-hp: #dc2626;
+  --gl-hp-soft: rgba(220, 38, 38, 0.11);
+  --gl-energy: #0284c7;
+  --gl-energy-soft: rgba(2, 132, 199, 0.11);
+  --gl-backdrop-blur: 0px;
+  --gl-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --gl-nav-bg: rgba(255, 255, 255, 0.92);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --gl-canvas: #0e1218;
+  --gl-canvas-gradient: none;
+  --gl-surface: #151b24;
+  --gl-surface-muted: #1c2431;
+  --gl-surface-hover: #212a38;
+  --gl-border: #253042;
+  --gl-border-strong: #37455c;
+  --gl-text: #f1f5f9;
+  --gl-text-secondary: #b6c2d3;
+  --gl-text-muted: #8494aa;
+  --gl-accent: #10b981;
+  --gl-accent-hover: #059669;
+  --gl-accent-soft: rgba(16, 185, 129, 0.14);
+  --gl-accent-ink: #032117;
+  --gl-coin: #f59e0b;
+  --gl-coin-soft: rgba(245, 158, 11, 0.14);
+  --gl-hp: #f43f5e;
+  --gl-hp-soft: rgba(244, 63, 94, 0.14);
+  --gl-energy: #38bdf8;
+  --gl-energy-soft: rgba(56, 189, 248, 0.14);
+  --gl-backdrop-blur: 0px;
+  --gl-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --gl-nav-bg: rgba(21, 27, 36, 0.92);
+  color-scheme: dark;
+}
+
+[data-theme="amoled"] {
+  --gl-canvas: #000000;
+  --gl-canvas-gradient: none;
+  --gl-surface: #080a0d;
+  --gl-surface-muted: #11151b;
+  --gl-surface-hover: #171c24;
+  --gl-border: #1e242e;
+  --gl-border-strong: #2f3847;
+  --gl-text: #f8fafc;
+  --gl-text-secondary: #cbd5e1;
+  --gl-text-muted: #8b9bb0;
+  --gl-accent: #10b981;
+  --gl-accent-hover: #34d399;
+  --gl-accent-soft: rgba(16, 185, 129, 0.16);
+  --gl-accent-ink: #021c14;
+  --gl-coin: #fbbf24;
+  --gl-coin-soft: rgba(251, 191, 36, 0.16);
+  --gl-hp: #fb7185;
+  --gl-hp-soft: rgba(251, 113, 133, 0.16);
+  --gl-energy: #38bdf8;
+  --gl-energy-soft: rgba(56, 189, 248, 0.16);
+  --gl-backdrop-blur: 0px;
+  --gl-shadow: none;
+  --gl-nav-bg: rgba(0, 0, 0, 0.94);
+  color-scheme: dark;
+}
+
+[data-theme="liquid-glass"] {
+  --gl-canvas: #09131e;
+  --gl-canvas-gradient:
+    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 52% 92%, rgba(245, 158, 11, 0.14) 0%, transparent 48%),
+    linear-gradient(155deg, #071019 0%, #0d1d2d 48%, #0a1522 100%);
+  --gl-surface: rgba(255, 255, 255, 0.075);
+  --gl-surface-muted: rgba(255, 255, 255, 0.055);
+  --gl-surface-hover: rgba(255, 255, 255, 0.12);
+  --gl-border: rgba(255, 255, 255, 0.17);
+  --gl-border-strong: rgba(255, 255, 255, 0.28);
+  --gl-text: #f8fafc;
+  --gl-text-secondary: #d5e1ee;
+  --gl-text-muted: #9eb3c8;
+  --gl-accent: #34d399;
+  --gl-accent-hover: #6ee7b7;
+  --gl-accent-soft: rgba(52, 211, 153, 0.18);
+  --gl-accent-ink: #032218;
+  --gl-coin: #fbbf24;
+  --gl-coin-soft: rgba(251, 191, 36, 0.18);
+  --gl-hp: #fb7185;
+  --gl-hp-soft: rgba(251, 113, 133, 0.18);
+  --gl-energy: #38bdf8;
+  --gl-energy-soft: rgba(56, 189, 248, 0.18);
+  --gl-backdrop-blur: 22px;
+  --gl-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 28px rgba(3, 8, 16, 0.34);
+  --gl-nav-bg: rgba(11, 23, 36, 0.72);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--gl-canvas);
+    color: var(--gl-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="rtl"] {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--gl-canvas);
+    background-image: var(--gl-canvas-gradient);
+    background-attachment: fixed;
+    color: var(--gl-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: 'Vazirmatn', sans-serif;
+  }
+
+  .font-data {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[dir="rtl"] .font-data {
+    font-family: 'Vazirmatn', 'JetBrains Mono', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gl-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Structural surface classes synced to active theme */
+.gl-panel {
+  background-color: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  box-shadow: var(--gl-shadow);
+  backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(145%);
+}
+
+.gl-panel-muted {
+  background-color: var(--gl-surface-muted);
+  border: 1px solid var(--gl-border);
+  backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(135%);
+}
+
+.gl-nav-surface {
+  background-color: var(--gl-nav-bg);
+  border-color: var(--gl-border);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.gl-divider,
+.gl-divider > * {
+  border-color: var(--gl-border);
+}
+
+.gl-input {
+  background-color: var(--gl-surface-muted);
+  border: 1px solid var(--gl-border);
+  color: var(--gl-text);
+}
+
+.gl-input::placeholder {
+  color: var(--gl-text-muted);
+}
+
+.gl-input:focus {
+  border-color: var(--gl-accent);
+  outline: none;
+}
+
+.gl-row-hover:hover {
+  background-color: var(--gl-surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
