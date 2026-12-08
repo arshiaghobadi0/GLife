@@ -775,22 +775,40 @@ export function addCustomReward(
 }
 
 export interface ComputedStats {
-  last7Days: { date: string; xp: number; completions: number; coins: number }[];
+  last7Days: {
+    date: string;
+    xp: number;
+    completions: number;
+    coins: number;
+    weekdayIndex: number;
+  }[];
   last14Days: { date: string; completions: number; intensity: 0 | 1 | 2 | 3 }[];
   categoryTotals: { category: Category; count: number; pct: number }[];
   todayCompletions: number;
   todayGoalPct: number;
 }
 
+export function getWeekStartIso(todayIso: string, lang: 'en' | 'fa'): string {
+  const [y, m, d] = todayIso.split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  const dow = dt.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
+  // EN week starts Monday (dow=1): offset = (dow + 6) % 7
+  // FA week starts Saturday (dow=6): offset = (dow + 1) % 7
+  const offset = lang === 'fa' ? (dow + 1) % 7 : (dow + 6) % 7;
+  return shiftIsoDate(todayIso, -offset);
+}
+
 export function computeStats(state: AppState, todayIso: string): ComputedStats {
+  const weekStart = getWeekStartIso(todayIso, state.language);
   const last7Days = Array.from({ length: 7 }, (_, i) => {
-    const date = shiftIsoDate(todayIso, i - 6);
+    const date = shiftIsoDate(weekStart, i);
     const rec = state.history[date];
     return {
       date,
       xp: rec?.xpEarned ?? 0,
       completions: rec?.completions ?? 0,
       coins: rec?.coinsEarned ?? 0,
+      weekdayIndex: i,
     };
   });
 

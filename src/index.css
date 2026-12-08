@@ -221,3 +221,22 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Orientation enforcement: Mobile = Portrait only, Tablet = Landscape only */
+.gl-orientation-mobile-landscape,
+.gl-orientation-tablet-portrait {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
+  .gl-orientation-mobile-landscape {
+    display: flex;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1024px) and (min-height: 700px) {
+  .gl-orientation-tablet-portrait {
+    display: flex;
+  }
+}
+

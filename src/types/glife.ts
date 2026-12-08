@@ -20,6 +20,7 @@ export interface PlayerProfile {
   name: string;
   bio: string;
   avatarId: string;
+  customAvatarDataUrl?: string;
   dailyGoal: number;
   level: number;
   xp: number;

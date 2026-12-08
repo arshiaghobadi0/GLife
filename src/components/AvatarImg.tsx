@@ -4,6 +4,7 @@ import { Language } from '../types/glife';
 
 interface AvatarImgProps {
   avatarId: string;
+  customAvatarSrc?: string;
   playerName: string;
   lang: Language;
   size?: 'sm' | 'md' | 'lg';
@@ -12,13 +13,16 @@ interface AvatarImgProps {
 
 export function AvatarImg({
   avatarId,
+  customAvatarSrc,
   playerName,
   lang,
   size = 'md',
   className = '',
 }: AvatarImgProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const avatar = AVATAR_OPTIONS.find((a) => a.id === avatarId) ?? AVATAR_OPTIONS[0];
+  const isCustom = avatarId === 'custom' && Boolean(customAvatarSrc);
+  const activeSrc = isCustom && customAvatarSrc ? customAvatarSrc : avatar.src;
 
   const sizeClass =
     size === 'sm'
@@ -28,9 +32,15 @@ export function AvatarImg({
         : 'w-11 h-11 text-sm';
 
   const initials = (playerName.trim().slice(0, 2) || 'GL').toUpperCase();
-  const label = lang === 'fa' ? avatar.nameFa : avatar.nameEn;
+  const label = isCustom
+    ? lang === 'fa'
+      ? 'عکس دلخواه'
+      : 'Custom Photo'
+    : lang === 'fa'
+      ? avatar.nameFa
+      : avatar.nameEn;
 
-  if (failed) {
+  if (failedSrc === activeSrc) {
     return (
       <div
         className={`${sizeClass} rounded-xl flex items-center justify-center font-display font-bold shrink-0 select-none ${className}`}
@@ -52,10 +62,10 @@ export function AvatarImg({
 
   return (
     <img
-      src={avatar.src}
+      src={activeSrc}
       alt={altText}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(activeSrc)}
       className={`${sizeClass} rounded-xl object-cover shrink-0 border border-[var(--gl-border)] ${className}`}
     />
   );

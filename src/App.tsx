@@ -13,6 +13,7 @@ import { AvatarImg } from './components/AvatarImg';
 import { ConfirmModal } from './components/ConfirmModal';
 import { FeedbackToast } from './components/FeedbackToast';
 import { ItemFormModal, ModalTarget } from './components/ItemFormModal';
+import { OrientationGuard } from './components/OrientationGuard';
 import { ProfileSettingsView } from './components/ProfileSettingsView';
 import { QuestsHabitsView } from './components/QuestsHabitsView';
 import { RewardsView } from './components/RewardsView';
@@ -396,6 +397,7 @@ export default function App() {
         >
           <AvatarImg
             avatarId={player.avatarId}
+            customAvatarSrc={player.customAvatarDataUrl}
             playerName={player.name}
             lang={lang}
             size="md"
@@ -569,6 +571,38 @@ export default function App() {
                   messageFa: TRANSLATIONS.fa.profile.profileSaved,
                 });
               }}
+              onUploadCustomAvatar={(dataUrl: string) => {
+                setState((prev) => ({
+                  ...prev,
+                  player: {
+                    ...prev.player,
+                    avatarId: 'custom',
+                    customAvatarDataUrl: dataUrl,
+                  },
+                }));
+                setFeedback({
+                  kind: 'success',
+                  messageEn: TRANSLATIONS.en.profile.uploadPhotoSuccess,
+                  messageFa: TRANSLATIONS.fa.profile.uploadPhotoSuccess,
+                });
+              }}
+              onAvatarUploadError={() => {
+                setFeedback({
+                  kind: 'warning',
+                  messageEn: TRANSLATIONS.en.profile.uploadPhotoError,
+                  messageFa: TRANSLATIONS.fa.profile.uploadPhotoError,
+                });
+              }}
+              onRemoveCustomAvatar={() => {
+                setState((prev) => ({
+                  ...prev,
+                  player: {
+                    ...prev.player,
+                    avatarId: prev.player.avatarId === 'custom' ? 'explorer' : prev.player.avatarId,
+                    customAvatarDataUrl: undefined,
+                  },
+                }));
+              }}
               onSetLanguage={(language: Language) =>
                 setState((prev) => ({ ...prev, language }))
               }
@@ -648,6 +682,8 @@ export default function App() {
         lang={lang}
         onDismiss={() => setFeedback(null)}
       />
+
+      <OrientationGuard lang={lang} />
     </div>
   );
 }

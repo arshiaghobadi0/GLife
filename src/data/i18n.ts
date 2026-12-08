@@ -150,6 +150,21 @@ export interface Translations {
     resetConfirmBody: string;
     deleteConfirmTitle: string;
     deleteConfirmBody: string;
+    uploadPhoto: string;
+    customPhotoLabel: string;
+    removeCustomPhoto: string;
+    uploadPhotoError: string;
+    uploadPhotoSuccess: string;
+  };
+  orientation: {
+    mobilePortraitTitle: string;
+    mobilePortraitDesc: string;
+    tabletLandscapeTitle: string;
+    tabletLandscapeDesc: string;
+  };
+  weekdays: {
+    en: string[];
+    fa: string[];
   };
   themes: Record<ThemeMode, { name: string; desc: string }>;
   forms: {
@@ -348,6 +363,21 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       resetConfirmBody: 'This will restore default starter habits, quests, and reset your level, coins, and history on this device.',
       deleteConfirmTitle: 'Delete item?',
       deleteConfirmBody: 'This item will be permanently removed from your local list.',
+      uploadPhoto: 'Upload Photo',
+      customPhotoLabel: 'Custom Photo',
+      removeCustomPhoto: 'Remove',
+      uploadPhotoError: 'Please choose a valid image file (PNG, JPG, or WebP).',
+      uploadPhotoSuccess: 'Custom portrait updated.',
+    },
+    orientation: {
+      mobilePortraitTitle: 'Please rotate to Portrait',
+      mobilePortraitDesc: 'On mobile screens, GLife is designed for vertical portrait orientation.',
+      tabletLandscapeTitle: 'Please rotate to Landscape',
+      tabletLandscapeDesc: 'On tablet screens, GLife is designed for horizontal landscape orientation.',
+    },
+    weekdays: {
+      en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      fa: ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'],
     },
     themes: {
       light: {
@@ -615,6 +645,21 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       resetConfirmBody: 'این کار تمام عادت‌ها، مأموریت‌ها، سطح، سکه‌ها و تاریخچه روی این دستگاه را به حالت اولیه برمی‌گرداند.',
       deleteConfirmTitle: 'حذف مورد؟',
       deleteConfirmBody: 'این مورد برای همیشه از فهرست محلی تو حذف خواهد شد.',
+      uploadPhoto: 'افزودن عکس',
+      customPhotoLabel: 'عکس دلخواه',
+      removeCustomPhoto: 'حذف عکس',
+      uploadPhotoError: 'لطفاً یک فایل تصویر معتبر (PNG، JPG یا WebP) انتخاب کن.',
+      uploadPhotoSuccess: 'تصویر پروفایل اختصاصی ذخیره شد.',
+    },
+    orientation: {
+      mobilePortraitTitle: 'گوشی را به حالت عمودی بچرخان',
+      mobilePortraitDesc: 'در ابعاد موبایل، GLife فقط در حالت عمودی (Portrait) نمایش داده می‌شود.',
+      tabletLandscapeTitle: 'تبلت را به حالت افقی بچرخان',
+      tabletLandscapeDesc: 'در ابعاد تبلت، GLife فقط در حالت افقی (Landscape) نمایش داده می‌شود.',
+    },
+    weekdays: {
+      en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      fa: ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'],
     },
     themes: {
       light: {

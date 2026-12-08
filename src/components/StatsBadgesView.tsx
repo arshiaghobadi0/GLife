@@ -16,7 +16,6 @@ import {
 import {
   formatNumber,
   formatShortDate,
-  formatWeekdayShort,
   localizeSeedText,
   TRANSLATIONS,
 } from '../data/i18n';
@@ -161,8 +160,10 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
             </div>
 
             {stats.last7Days.map((day) => {
-              const barPct = Math.max(8, Math.round((day.xp / maxXp) * 100));
+              const barPct =
+                day.xp === 0 ? 4 : Math.max(10, Math.round((day.xp / maxXp) * 100));
               const isToday = day.date === todayIso;
+              const weekdayLabel = t.weekdays[lang][day.weekdayIndex] ?? '';
               return (
                 <div
                   key={day.date}
@@ -176,19 +177,27 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
                       className="w-full rounded-t-lg transition-all duration-300"
                       style={{
                         height: `${barPct}%`,
-                        backgroundColor: isToday ? 'var(--gl-accent)' : 'var(--gl-accent-soft)',
-                        border: isToday ? 'none' : '1px solid var(--gl-accent)',
+                        backgroundColor: isToday
+                          ? 'var(--gl-accent)'
+                          : day.xp > 0
+                            ? 'var(--gl-accent-soft)'
+                            : 'var(--gl-surface-muted)',
+                        border: isToday
+                          ? 'none'
+                          : day.xp > 0
+                            ? '1px solid var(--gl-accent)'
+                            : '1px solid var(--gl-border)',
                       }}
                     />
                   </div>
                   <span
-                    className={`text-[11px] truncate ${
+                    className={`text-[10px] sm:text-[11px] truncate max-w-full ${
                       isToday
                         ? 'font-semibold text-[var(--gl-text)]'
                         : 'text-[var(--gl-text-muted)]'
                     }`}
                   >
-                    {formatWeekdayShort(day.date, lang)}
+                    {weekdayLabel}
                   </span>
                 </div>
               );

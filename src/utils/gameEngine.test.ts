@@ -9,6 +9,7 @@ import {
   applyXpDelta,
   completeQuest,
   computeStats,
+  getWeekStartIso,
   getXpForNextLevel,
   isValidAppState,
   logHabitSetback,
@@ -183,3 +184,40 @@ test('applyNewDayRollover refills energy on new calendar day and computeStats bu
   assert.equal(isValidAppState(initial), true);
   assert.equal(isValidAppState({ broken: true }), false);
 });
+
+test('computeStats orders 7-day XP chart Mon-Sun in EN and Sat-Fri in FA', () => {
+  // 2026-12-08 is a Tuesday
+  assert.equal(getWeekStartIso('2026-12-08', 'en'), '2026-12-07'); // Monday
+  assert.equal(getWeekStartIso('2026-12-08', 'fa'), '2026-12-05'); // Saturday
+
+  const enState = { ...createInitialState('2026-12-08'), language: 'en' as const };
+  const enStats = computeStats(enState, '2026-12-08');
+  assert.deepEqual(
+    enStats.last7Days.map((d) => d.date),
+    [
+      '2026-12-07', // Mon
+      '2026-12-08', // Tue
+      '2026-12-09', // Wed
+      '2026-12-10', // Thu
+      '2026-12-11', // Fri
+      '2026-12-12', // Sat
+      '2026-12-13', // Sun
+    ]
+  );
+
+  const faState = { ...createInitialState('2026-12-08'), language: 'fa' as const };
+  const faStats = computeStats(faState, '2026-12-08');
+  assert.deepEqual(
+    faStats.last7Days.map((d) => d.date),
+    [
+      '2026-12-05', // Sat (شنبه)
+      '2026-12-06', // Sun (یک‌شنبه)
+      '2026-12-07', // Mon (دوشنبه)
+      '2026-12-08', // Tue (سه‌شنبه)
+      '2026-12-09', // Wed (چهارشنبه)
+      '2026-12-10', // Thu (پنج‌شنبه)
+      '2026-12-11', // Fri (جمعه)
+    ]
+  );
+});
+

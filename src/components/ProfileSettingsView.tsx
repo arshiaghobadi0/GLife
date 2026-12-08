@@ -4,10 +4,12 @@ import {
   Download,
   Globe,
   HardDrive,
+  ImagePlus,
   RefreshCw,
   RotateCcw,
   Sparkles,
   Upload,
+  X,
 } from 'lucide-react';
 import { formatNumber, TRANSLATIONS } from '../data/i18n';
 import { AVATAR_OPTIONS } from '../data/seedData';
@@ -21,8 +23,12 @@ interface ProfileSettingsViewProps {
     name: string;
     bio: string;
     avatarId: string;
+    customAvatarDataUrl?: string;
     dailyGoal: number;
   }) => void;
+  onUploadCustomAvatar: (dataUrl: string) => void;
+  onAvatarUploadError: () => void;
+  onRemoveCustomAvatar: () => void;
   onSetLanguage: (lang: Language) => void;
   onSetTheme: (theme: ThemeMode) => void;
   onRest: () => void;
@@ -69,9 +75,50 @@ const THEME_OPTIONS: {
   },
 ];
 
+function compressPortraitImage(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('read_error'));
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('invalid_result'));
+        return;
+      }
+      const rawDataUrl = reader.result;
+      const img = new Image();
+      img.onerror = () => reject(new Error('image_decode_error'));
+      img.onload = () => {
+        try {
+          const size = 256;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(rawDataUrl);
+            return;
+          }
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          resolve(canvas.toDataURL('image/jpeg', 0.86));
+        } catch {
+          resolve(rawDataUrl);
+        }
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ProfileSettingsView({
   state,
   onUpdateProfile,
+  onUploadCustomAvatar,
+  onAvatarUploadError,
+  onRemoveCustomAvatar,
   onSetLanguage,
   onSetTheme,
   onRest,
@@ -88,7 +135,9 @@ export function ProfileSettingsView({
   const [avatarId, setAvatarId] = useState(player.avatarId);
   const [dailyGoal, setDailyGoal] = useState(player.dailyGoal);
   const [nameError, setNameError] = useState('');
+  const [avatarError, setAvatarError] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const portraitInputRef = useRef<HTMLInputElement | null>(null);
 
   const rankTitle = t.ranks[getRankIndex(player.level, t.ranks.length)];
 
@@ -104,8 +153,29 @@ export function ProfileSettingsView({
       name: cleanName,
       bio: bio.trim(),
       avatarId,
+      customAvatarDataUrl: player.customAvatarDataUrl,
       dailyGoal: Math.max(1, Math.min(20, Math.round(dailyGoal))),
     });
+  };
+
+  const handlePortraitFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setAvatarError(t.profile.uploadPhotoError);
+      onAvatarUploadError();
+      return;
+    }
+    try {
+      const compressed = await compressPortraitImage(file);
+      setAvatarError('');
+      setAvatarId('custom');
+      onUploadCustomAvatar(compressed);
+    } catch {
+      setAvatarError(t.profile.uploadPhotoError);
+      onAvatarUploadError();
+    }
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -134,7 +204,13 @@ export function ProfileSettingsView({
         {/* Player Identity Card */}
         <section className="lg:col-span-7 gl-panel rounded-2xl p-6 space-y-6">
           <div className="flex items-center gap-4 pb-5 border-b gl-divider">
-            <AvatarImg avatarId={avatarId} playerName={name || player.name} lang={lang} size="lg" />
+            <AvatarImg
+              avatarId={avatarId}
+              customAvatarSrc={player.customAvatarDataUrl}
+              playerName={name || player.name}
+              lang={lang}
+              size="lg"
+            />
             <div className="min-w-0">
               <h2 className="text-lg font-bold text-[var(--gl-text)] truncate">
                 {name.trim() || player.name}
@@ -152,10 +228,50 @@ export function ProfileSettingsView({
 
           <form onSubmit={handleSave} noValidate className="space-y-5">
             <div>
-              <p className="text-xs font-medium text-[var(--gl-text-secondary)] mb-2.5">
-                {t.profile.avatarLabel}
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="flex items-center justify-between gap-3 mb-2.5">
+                <p className="text-xs font-medium text-[var(--gl-text-secondary)]">
+                  {t.profile.avatarLabel}
+                </p>
+                <div className="flex items-center gap-2">
+                  {player.customAvatarDataUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (avatarId === 'custom') setAvatarId('explorer');
+                        onRemoveCustomAvatar();
+                      }}
+                      className="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--gl-hp)] hover:bg-[var(--gl-hp-soft)] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t.profile.removeCustomPhoto}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => portraitInputRef.current?.click()}
+                    className="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--gl-border)] text-[var(--gl-text)] hover:bg-[var(--gl-surface-hover)] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <ImagePlus className="w-3.5 h-3.5 text-[var(--gl-accent)]" aria-hidden="true" />
+                    {t.profile.uploadPhoto}
+                  </button>
+                  <input
+                    ref={portraitInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePortraitFileChange}
+                    className="sr-only"
+                    aria-label={t.profile.uploadPhoto}
+                  />
+                </div>
+              </div>
+
+              {avatarError && (
+                <p role="alert" className="mb-2.5 text-xs text-[var(--gl-hp)]">
+                  {avatarError}
+                </p>
+              )}
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {AVATAR_OPTIONS.map((opt) => {
                   const selected = avatarId === opt.id;
                   const label = lang === 'fa' ? opt.nameFa : opt.nameEn;
@@ -185,6 +301,46 @@ export function ProfileSettingsView({
                     </button>
                   );
                 })}
+
+                {player.customAvatarDataUrl ? (
+                  <button
+                    type="button"
+                    onClick={() => setAvatarId('custom')}
+                    aria-pressed={avatarId === 'custom'}
+                    className="p-2.5 rounded-xl border text-center transition-colors flex flex-col items-center gap-2 cursor-pointer"
+                    style={{
+                      borderColor: avatarId === 'custom' ? 'var(--gl-accent)' : 'var(--gl-border)',
+                      backgroundColor:
+                        avatarId === 'custom'
+                          ? 'var(--gl-accent-soft)'
+                          : 'var(--gl-surface-muted)',
+                    }}
+                  >
+                    <AvatarImg
+                      avatarId="custom"
+                      customAvatarSrc={player.customAvatarDataUrl}
+                      playerName={t.profile.customPhotoLabel}
+                      lang={lang}
+                      size="md"
+                    />
+                    <span className="text-xs font-medium text-[var(--gl-text)] whitespace-nowrap">
+                      {t.profile.customPhotoLabel}
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => portraitInputRef.current?.click()}
+                    className="p-2.5 rounded-xl border border-dashed border-[var(--gl-border-strong)] bg-[var(--gl-surface-muted)] hover:bg-[var(--gl-surface-hover)] text-center transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span className="w-11 h-11 rounded-xl flex items-center justify-center bg-[var(--gl-surface)] border border-[var(--gl-border)] text-[var(--gl-accent)]">
+                      <ImagePlus className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-medium text-[var(--gl-text-secondary)] whitespace-nowrap">
+                      {t.profile.uploadPhoto}
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 
