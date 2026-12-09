@@ -1,6 +1,6 @@
 export type Language = 'en' | 'fa';
 
-export type ThemeMode = 'light' | 'dark' | 'amoled' | 'liquid-glass';
+export type ThemeMode = 'light' | 'dark' | 'amoled';
 
 export type Category = 'focus' | 'health' | 'learning' | 'mindfulness' | 'craft';
 

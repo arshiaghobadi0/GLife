@@ -392,10 +392,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         name: 'AMOLED',
         desc: 'True pitch-black canvas with razor-sharp contrast.',
       },
-      'liquid-glass': {
-        name: 'Liquid Glass',
-        desc: 'Frosted translucent panes over deep ambient light.',
-      },
     },
     forms: {
       createHabit: 'Create Daily Habit',
@@ -673,10 +669,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       amoled: {
         name: 'AMOLED',
         desc: 'پس‌زمینه مشکی مطلق با خطوط دقیق و مصرف کمتر نمایشگر.',
-      },
-      'liquid-glass': {
-        name: 'Liquid Glass',
-        desc: 'پنل‌های شیشه‌ای مات روی نورپردازی عمیق و آرام.',
       },
     },
     forms: {

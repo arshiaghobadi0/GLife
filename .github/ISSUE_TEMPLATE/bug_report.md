@@ -19,5 +19,5 @@ What you expected to happen.
 
 ## Environment
 - Language: (English / Persian)
-- Theme: (Light / Dark / AMOLED / Liquid Glass)
+- Theme: (Light / Dark / AMOLED)
 - Device & Browser: (e.g. Desktop Chrome, iPhone Safari)

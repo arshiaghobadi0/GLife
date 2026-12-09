@@ -66,13 +66,6 @@ const THEME_OPTIONS: {
     accentPreview: '#10b981',
     borderPreview: '#222833',
   },
-  {
-    id: 'liquid-glass',
-    canvasPreview: 'linear-gradient(135deg, #0b1c2c 0%, #10333b 55%, #16243d 100%)',
-    surfacePreview: 'rgba(255,255,255,0.14)',
-    accentPreview: '#34d399',
-    borderPreview: 'rgba(255,255,255,0.28)',
-  },
 ];
 
 function compressPortraitImage(file: File): Promise<string> {
@@ -463,7 +456,7 @@ export function ProfileSettingsView({
             </div>
           </section>
 
-          {/* 4-Theme Selector */}
+          {/* 3-Theme Selector */}
           <section className="gl-panel rounded-2xl p-5 space-y-3.5">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
@@ -473,7 +466,7 @@ export function ProfileSettingsView({
             </div>
             <p className="text-xs text-[var(--gl-text-secondary)]">{t.profile.themeDesc}</p>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {THEME_OPTIONS.map((opt) => {
                 const active = theme === opt.id;
                 const copy = t.themes[opt.id];

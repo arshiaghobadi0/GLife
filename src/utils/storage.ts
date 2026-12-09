@@ -1,8 +1,15 @@
 import { createInitialState, getLocalIsoDate } from '../data/seedData';
-import { AppState } from '../types/glife';
+import { AppState, ThemeMode } from '../types/glife';
 import { applyNewDayRollover, isValidAppState } from './gameEngine';
 
 export const STORAGE_KEY = 'glife_local_state_v1';
+
+export function normalizeTheme(theme: unknown): ThemeMode {
+  if (theme === 'light' || theme === 'dark' || theme === 'amoled') {
+    return theme;
+  }
+  return 'dark';
+}
 
 export function loadLocalState(): AppState {
   const todayIso = getLocalIsoDate();
@@ -15,7 +22,11 @@ export function loadLocalState(): AppState {
     if (!isValidAppState(parsed)) {
       return createInitialState(todayIso);
     }
-    return applyNewDayRollover(parsed, todayIso);
+    const sanitized: AppState = {
+      ...parsed,
+      theme: normalizeTheme(parsed.theme),
+    };
+    return applyNewDayRollover(sanitized, todayIso);
   } catch {
     return createInitialState(todayIso);
   }

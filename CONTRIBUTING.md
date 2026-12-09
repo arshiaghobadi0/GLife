@@ -13,7 +13,7 @@ Thank you for your interest in contributing to **GLife**!
    npm install
    npm run dev
    ```
-3. Make your changes while keeping the codebase bilingual (**English LTR** and **Persian RTL**) and compatible with all 4 themes (**Light**, **Dark**, **AMOLED**, and **Liquid Glass**).
+3. Make your changes while keeping the codebase bilingual (**English LTR** and **Persian RTL**) and compatible with all 3 themes (**Light**, **Dark**, and **AMOLED**).
 4. Verify everything passes locally before opening a Pull Request:
    ```bash
    npm run lint

@@ -6,4 +6,4 @@ Briefly describe the changes in this pull request.
 - [ ] `npm test` passes
 - [ ] `npm run build` succeeds
 - [ ] Verified in both English (LTR) and Persian (RTL) if UI changed
-- [ ] Verified across Light, Dark, AMOLED, and Liquid Glass themes if styling changed
+- [ ] Verified across Light, Dark, and AMOLED themes if styling changed

@@ -41,9 +41,8 @@ All player data is stored locally (`localStorage` on web, plus native app-data J
 - `src/components/` — Modular views & UI components:
   - `TodayView.tsx`, `QuestsHabitsView.tsx`, `RewardsView.tsx`, `StatsBadgesView.tsx`, `ProfileSettingsView.tsx`
   - `VitalsStrip.tsx`, `AvatarImg.tsx`, `ItemFormModal.tsx`, `ConfirmModal.tsx`, `FeedbackToast.tsx`
-  - `LiquidGlassBackdrop.tsx` — Luminous caustic backdrop, SVG optical filter, and pointer-reactive specular coordinates for the `liquid-glass` theme.
   - `OrientationGuard.tsx` — Mobile portrait-only and tablet landscape-only orientation enforcement.
-- `src/index.css` — Tailwind CSS v4 import, semantic CSS custom properties for all 4 themes (`light`, `dark`, `amoled`, `liquid-glass`), Liquid Glass optical rules, and orientation media queries.
+- `src/index.css` — Tailwind CSS v4 import, semantic CSS custom properties for all 3 themes (`light`, `dark`, `amoled`), and orientation media queries.
 - `src-tauri/` — Tauri v2 Rust backend (`Cargo.toml`, `tauri.conf.json`, `capabilities/default.json`, `src/lib.rs`, `src/main.rs`, `icons/`).
 
 ---
@@ -60,8 +59,8 @@ All player data is stored locally (`localStorage` on web, plus native app-data J
    - Levels are **unlimited** with `getXpForNextLevel(level) = Math.round(100 + (level - 1) * 60)`.
    - Level-ups grant bonus Coins and refill HP & Energy to 100.
    - There are **7 player rank titles** scaling every 2 levels from Level 1 through Level 13+.
-4. **4 Visual Themes**:
-   - `light`, `dark`, `amoled`, and `liquid-glass`.
+4. **3 Visual Themes**:
+   - `light`, `dark`, and `amoled`.
    - All components must use `--gl-*` CSS tokens and `.gl-panel` / `.gl-panel-muted` / `.gl-nav-surface` / `.gl-input` classes—never hardcode light-only or dark-only backgrounds.
 5. **Custom Player Portrait Upload**:
    - File-manager image upload in `ProfileSettingsView.tsx` center-crops and compresses locally to a `256×256` JPEG data URL before saving to `localStorage`.

@@ -13,7 +13,6 @@ import { AvatarImg } from './components/AvatarImg';
 import { ConfirmModal } from './components/ConfirmModal';
 import { FeedbackToast } from './components/FeedbackToast';
 import { ItemFormModal, ModalTarget } from './components/ItemFormModal';
-import { LiquidGlassBackdrop } from './components/LiquidGlassBackdrop';
 import { OrientationGuard } from './components/OrientationGuard';
 import { ProfileSettingsView } from './components/ProfileSettingsView';
 import { QuestsHabitsView } from './components/QuestsHabitsView';
@@ -46,7 +45,7 @@ import {
   toggleHabitToday,
   toggleQuestSubtask,
 } from './utils/gameEngine';
-import { loadLocalState, saveLocalState } from './utils/storage';
+import { loadLocalState, normalizeTheme, saveLocalState } from './utils/storage';
 import { isTauriRuntime, saveNativeBackup } from './utils/tauriBridge';
 
 type PendingConfirm =
@@ -55,7 +54,7 @@ type PendingConfirm =
   | { kind: 'deleteQuest'; quest: Quest }
   | { kind: 'deleteReward'; reward: RewardItem };
 
-const THEME_CYCLE: ThemeMode[] = ['light', 'dark', 'amoled', 'liquid-glass'];
+const THEME_CYCLE: ThemeMode[] = ['light', 'dark', 'amoled'];
 
 export default function App() {
   const [state, setState] = useState<AppState>(() => loadLocalState());
@@ -328,7 +327,10 @@ export default function App() {
         });
         return;
       }
-      setState(parsed);
+      setState({
+        ...parsed,
+        theme: normalizeTheme(parsed.theme),
+      });
       setFeedback({
         kind: 'success',
         messageEn: TRANSLATIONS.en.profile.importSuccess,
@@ -385,9 +387,11 @@ export default function App() {
   const xpPct = Math.min(100, Math.round((player.xp / nextLevelXp) * 100));
 
   const cycleTheme = () => {
-    const idx = THEME_CYCLE.indexOf(theme);
-    const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
-    setState((prev) => ({ ...prev, theme: next }));
+    setState((prev) => {
+      const idx = THEME_CYCLE.indexOf(prev.theme);
+      const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
+      return { ...prev, theme: next };
+    });
   };
 
   const toggleLanguage = () => {
@@ -395,8 +399,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row relative isolate">
-      <LiquidGlassBackdrop active={theme === 'liquid-glass'} />
+    <div className="min-h-screen flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-e gl-divider gl-nav-surface">
         <div className="px-6 py-5 flex items-center justify-between border-b gl-divider">
@@ -483,13 +486,7 @@ export default function App() {
             title={t.themes[theme].name}
             className="min-h-[40px] px-3 rounded-xl text-xs font-medium border border-[var(--gl-border)] text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-surface-hover)] transition-colors cursor-pointer whitespace-nowrap"
           >
-            {theme === 'liquid-glass'
-              ? 'Glass'
-              : theme === 'amoled'
-                ? 'AMOLED'
-                : theme === 'dark'
-                  ? 'Dark'
-                  : 'Light'}
+            {theme === 'amoled' ? 'AMOLED' : theme === 'dark' ? 'Dark' : 'Light'}
           </button>
         </div>
       </aside>
