@@ -13,6 +13,7 @@ import { AvatarImg } from './components/AvatarImg';
 import { ConfirmModal } from './components/ConfirmModal';
 import { FeedbackToast } from './components/FeedbackToast';
 import { ItemFormModal, ModalTarget } from './components/ItemFormModal';
+import { LiquidGlassBackdrop } from './components/LiquidGlassBackdrop';
 import { OrientationGuard } from './components/OrientationGuard';
 import { ProfileSettingsView } from './components/ProfileSettingsView';
 import { QuestsHabitsView } from './components/QuestsHabitsView';
@@ -394,7 +395,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
+    <div className="min-h-screen flex flex-col lg:flex-row relative isolate">
+      <LiquidGlassBackdrop active={theme === 'liquid-glass'} />
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-e gl-divider gl-nav-surface">
         <div className="px-6 py-5 flex items-center justify-between border-b gl-divider">

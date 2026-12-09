@@ -88,33 +88,41 @@
 }
 
 [data-theme="liquid-glass"] {
-  --gl-canvas: #09131e;
+  --gl-canvas: #060d18;
   --gl-canvas-gradient:
-    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 52% 92%, rgba(245, 158, 11, 0.14) 0%, transparent 48%),
-    linear-gradient(155deg, #071019 0%, #0d1d2d 48%, #0a1522 100%);
-  --gl-surface: rgba(255, 255, 255, 0.075);
-  --gl-surface-muted: rgba(255, 255, 255, 0.055);
-  --gl-surface-hover: rgba(255, 255, 255, 0.12);
-  --gl-border: rgba(255, 255, 255, 0.17);
-  --gl-border-strong: rgba(255, 255, 255, 0.28);
+    radial-gradient(ellipse 85% 60% at 15% 10%, rgba(16, 185, 129, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 58% at 88% 16%, rgba(56, 189, 248, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse 70% 55% at 58% 92%, rgba(99, 102, 241, 0.22) 0%, transparent 60%),
+    linear-gradient(155deg, #050b14 0%, #0b1829 48%, #071220 100%);
+  --gl-surface: rgba(255, 255, 255, 0.088);
+  --gl-surface-muted: rgba(255, 255, 255, 0.062);
+  --gl-surface-hover: rgba(255, 255, 255, 0.145);
+  --gl-border: rgba(255, 255, 255, 0.22);
+  --gl-border-strong: rgba(255, 255, 255, 0.38);
   --gl-text: #f8fafc;
-  --gl-text-secondary: #d5e1ee;
-  --gl-text-muted: #9eb3c8;
+  --gl-text-secondary: #dbe7f4;
+  --gl-text-muted: #a6bbd2;
   --gl-accent: #34d399;
   --gl-accent-hover: #6ee7b7;
-  --gl-accent-soft: rgba(52, 211, 153, 0.18);
+  --gl-accent-soft: rgba(52, 211, 153, 0.2);
   --gl-accent-ink: #032218;
   --gl-coin: #fbbf24;
-  --gl-coin-soft: rgba(251, 191, 36, 0.18);
+  --gl-coin-soft: rgba(251, 191, 36, 0.2);
   --gl-hp: #fb7185;
-  --gl-hp-soft: rgba(251, 113, 133, 0.18);
+  --gl-hp-soft: rgba(251, 113, 133, 0.2);
   --gl-energy: #38bdf8;
-  --gl-energy-soft: rgba(56, 189, 248, 0.18);
-  --gl-backdrop-blur: 22px;
-  --gl-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 28px rgba(3, 8, 16, 0.34);
-  --gl-nav-bg: rgba(11, 23, 36, 0.72);
+  --gl-energy-soft: rgba(56, 189, 248, 0.2);
+  --gl-backdrop-blur: 28px;
+  --gl-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 1px 0 0 rgba(125, 211, 252, 0.18),
+    inset -1px 0 0 rgba(251, 191, 36, 0.14),
+    0 14px 36px -8px rgba(2, 6, 16, 0.52),
+    0 2px 8px rgba(2, 6, 16, 0.28);
+  --gl-nav-bg: rgba(11, 23, 39, 0.56);
+  --gl-pointer-x: 50%;
+  --gl-pointer-y: 30%;
   color-scheme: dark;
 }
 
@@ -213,6 +221,222 @@
 
 .gl-row-hover:hover {
   background-color: var(--gl-surface-hover);
+}
+
+/* =========================================================================
+   Liquid Glass Optical Enhancement (Fresnel bevels, chromatic rim & caustics)
+   ========================================================================= */
+
+@keyframes gl-orb-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes gl-orb-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.1);
+  }
+}
+
+.gl-liquid-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gl-liquid-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.gl-liquid-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.58;
+  will-change: transform;
+}
+
+.gl-liquid-orb-emerald {
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.58) 0%, rgba(16, 185, 129, 0.14) 52%, transparent 74%);
+  animation: gl-orb-drift-a 22s ease-in-out infinite;
+}
+
+.gl-liquid-orb-cyan {
+  width: 46vw;
+  height: 46vw;
+  max-width: 660px;
+  max-height: 660px;
+  top: 4%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.56) 0%, rgba(14, 165, 233, 0.16) 50%, transparent 74%);
+  animation: gl-orb-drift-b 26s ease-in-out infinite;
+}
+
+.gl-liquid-orb-indigo {
+  width: 48vw;
+  height: 48vw;
+  max-width: 680px;
+  max-height: 680px;
+  bottom: -18%;
+  left: 28%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.48) 0%, rgba(59, 130, 246, 0.14) 52%, transparent 74%);
+  animation: gl-orb-drift-a 30s ease-in-out infinite reverse;
+}
+
+.gl-liquid-orb-amber {
+  width: 30vw;
+  height: 30vw;
+  max-width: 420px;
+  max-height: 420px;
+  bottom: 10%;
+  right: 14%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.34) 0%, rgba(251, 113, 133, 0.12) 50%, transparent 72%);
+  animation: gl-orb-drift-b 24s ease-in-out infinite;
+}
+
+.gl-liquid-caustic-ribbon {
+  position: absolute;
+  inset: -10%;
+  opacity: 0.26;
+  filter: url(#gl-liquid-caustic) blur(18px);
+  background:
+    radial-gradient(ellipse 32% 18% at 28% 36%, rgba(167, 243, 208, 0.65) 0%, transparent 70%),
+    radial-gradient(ellipse 36% 16% at 72% 62%, rgba(125, 211, 252, 0.62) 0%, transparent 70%);
+}
+
+.gl-liquid-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 10%, transparent 80%);
+}
+
+/* Liquid Glass Panels: physical curved lens gradient, Fresnel edge & chromatic prism rim */
+[data-theme="liquid-glass"] .gl-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(15, 28, 46, 0.42);
+  background-image:
+    radial-gradient(
+      640px circle at var(--gl-pointer-x, 50%) var(--gl-pointer-y, 30%),
+      rgba(255, 255, 255, 0.095),
+      transparent 52%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.045) 42%,
+      rgba(255, 255, 255, 0.025) 72%,
+      rgba(125, 211, 252, 0.07) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(28px) saturate(195%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.06);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle chromatic prism specular border along curved glass edges */
+[data-theme="liquid-glass"] .gl-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(125, 211, 252, 0.3) 26%,
+    rgba(255, 255, 255, 0.08) 54%,
+    rgba(52, 211, 153, 0.22) 82%,
+    rgba(251, 191, 36, 0.26) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Soft top curved specular sheen */
+[data-theme="liquid-glass"] .gl-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+}
+
+[data-theme="liquid-glass"] .gl-panel-muted {
+  background-color: rgba(10, 22, 38, 0.38);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.19);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+[data-theme="liquid-glass"] .gl-nav-surface {
+  background-color: rgba(9, 20, 35, 0.58);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 10px 30px rgba(2, 6, 16, 0.35);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+}
+
+[data-theme="liquid-glass"] .gl-input {
+  background-color: rgba(7, 17, 30, 0.5);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(2, 6, 16, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+[data-theme="liquid-glass"] .gl-input:focus {
+  border-color: rgba(52, 211, 153, 0.72);
+  box-shadow:
+    0 0 0 3px rgba(52, 211, 153, 0.2),
+    inset 0 1px 2px rgba(2, 6, 16, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
