@@ -36,6 +36,9 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
+      - name: Verify manifest version parity
+        run: npm run version:check
+
       - name: Typecheck
         run: npm run lint
 
