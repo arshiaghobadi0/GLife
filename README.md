@@ -43,8 +43,8 @@ GLife is an offline-first, bilingual (**English LTR** & **Persian RTL**) persona
 ### Installation & Local Development
 
 ```bash
-git clone https://github.com/<your-username>/glife.git
-cd glife
+git clone https://github.com/arshiaghobadi0/GLife.git
+cd GLife
 npm install
 npm run dev
 ```
