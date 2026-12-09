@@ -46,6 +46,7 @@ import {
   toggleQuestSubtask,
 } from './utils/gameEngine';
 import { loadLocalState, saveLocalState } from './utils/storage';
+import { isTauriRuntime, saveNativeBackup } from './utils/tauriBridge';
 
 type PendingConfirm =
   | { kind: 'reset' }
@@ -283,12 +284,29 @@ export default function App() {
     setPendingConfirm(null);
   }, [pendingConfirm, todayIso, state.language, state.theme]);
 
-  const handleExportBackup = useCallback(() => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const handleExportBackup = useCallback(async () => {
+    const filename = `glife-backup-${todayIso}.json`;
+    const payload = JSON.stringify(state, null, 2);
+
+    if (isTauriRuntime()) {
+      try {
+        await saveNativeBackup(filename, payload);
+        setFeedback({
+          kind: 'success',
+          messageEn: 'Backup saved to app data folder.',
+          messageFa: 'فایل پشتیبان در پوشه داده‌های برنامه ذخیره شد.',
+        });
+        return;
+      } catch {
+        // Fall through to standard browser download if native save fails
+      }
+    }
+
+    const blob = new Blob([payload], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `glife-backup-${todayIso}.json`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
     setFeedback({

@@ -1,0 +1,7 @@
+# Rust build artifacts
+/target
+
+# Generated Tauri schemas & mobile build artifacts
+/gen/schemas
+/gen/android/app/build
+/gen/apple/build

@@ -36,3 +36,6 @@ Thumbs.db
 .aistudio/
 playwright-report/
 test-results/
+
+# Rust / Tauri build outputs
+src-tauri/target/
