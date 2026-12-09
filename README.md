@@ -17,7 +17,7 @@ GLife is an offline-first, bilingual (**English LTR** & **Persian RTL**) persona
 - **Stats, Badges & 7-Day XP Momentum** — Visualize weekly XP momentum with locale-aware weekday order (`Mon–Sun` in English, `Sat–Fri` in Persian), unlock milestone badges, and review your activity log.
 - **Customizable Player Portrait** — Choose from 4 built-in portraits or upload a custom photo directly from your device file manager (automatically center-cropped and compressed locally).
 - **3 Visual Themes** — Switch seamlessly between **Light**, **Dark**, and **AMOLED**.
-- **Bilingual Interface** — Full **English (LTR)** and **Persian (RTL)** support with `Vazirmatn` typography.
+- **Bilingual Interface** — Full **English (LTR)** and **Persian (RTL)** support with bundled offline `Pinar` Variable Font typography.
 - **Orientation-Aware Layout** — Enforces portrait mode on phones and landscape mode on tablets for consistent ergonomics.
 - **100% Offline & Local-First** — Zero external tracking, zero accounts, and full JSON backup export/import stored locally (plus native OS app-data backup support in Tauri).
 - **Native Desktop & Mobile Ready (Tauri v2 + Rust)** — Ship lightweight native apps for Windows, macOS, Linux, Android, and iOS using the included Rust backend in `src-tauri/`.
