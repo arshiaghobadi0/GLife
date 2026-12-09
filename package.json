@@ -1,14 +1,30 @@
 {
-  "name": "react-example",
+  "name": "glife",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Turn daily habits and meaningful achievements into an exciting journey of growth. Offline-first bilingual (English & Persian) gamified habit and quest tracker.",
+  "license": "MIT",
+  "keywords": [
+    "habits",
+    "gamification",
+    "rpg",
+    "productivity",
+    "offline-first",
+    "persian",
+    "rtl",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/utils/gameEngine.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
