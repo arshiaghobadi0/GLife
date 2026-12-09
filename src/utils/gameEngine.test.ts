@@ -18,6 +18,7 @@ import {
   toggleHabitToday,
   toggleQuestSubtask,
 } from './gameEngine';
+import { normalizeLaunchOnStartup } from './storage';
 
 const TODAY = '2026-12-08';
 
@@ -220,4 +221,14 @@ test('computeStats orders 7-day XP chart Mon-Sun in EN and Sat-Fri in FA', () =>
     ]
   );
 });
+
+test('launchOnStartup defaults to true and normalizes legacy saved states', () => {
+  const initial = createInitialState(TODAY);
+  assert.equal(initial.launchOnStartup, true);
+  assert.equal(normalizeLaunchOnStartup(true), true);
+  assert.equal(normalizeLaunchOnStartup(false), false);
+  assert.equal(normalizeLaunchOnStartup(undefined), true);
+  assert.equal(normalizeLaunchOnStartup('invalid'), true);
+});
+
 

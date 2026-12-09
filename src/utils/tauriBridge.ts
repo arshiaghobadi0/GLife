@@ -43,3 +43,29 @@ export async function saveNativeBackup(
   }
   return invoke<string>('save_backup_to_app_data', { filename, payload });
 }
+
+/**
+ * Reads whether OS launch-on-startup is currently enabled in Tauri desktop.
+ * Returns null when running in standard web browsers.
+ */
+export async function getNativeAutostartEnabled(): Promise<boolean | null> {
+  if (!isTauriRuntime()) {
+    return null;
+  }
+  try {
+    return await invoke<boolean>('get_autostart_enabled');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Enables or disables OS launch-on-startup via the Rust Tauri autostart plugin.
+ * Returns the resulting OS state inside Tauri desktop, or null in standard browsers.
+ */
+export async function setNativeAutostartEnabled(enabled: boolean): Promise<boolean | null> {
+  if (!isTauriRuntime()) {
+    return null;
+  }
+  return invoke<boolean>('set_autostart_enabled', { enabled });
+}

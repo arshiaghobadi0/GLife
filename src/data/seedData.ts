@@ -201,6 +201,7 @@ export function createInitialState(todayIso = getLocalIsoDate()): AppState {
     version: 1,
     language: 'en',
     theme: 'light',
+    launchOnStartup: true,
     player: {
       name: 'Aria',
       bio: 'Small daily actions compound into extraordinary craft.',

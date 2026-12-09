@@ -139,6 +139,7 @@ export interface AppState {
   version: number;
   language: Language;
   theme: ThemeMode;
+  launchOnStartup: boolean;
   player: PlayerProfile;
   habits: Habit[];
   quests: Quest[];

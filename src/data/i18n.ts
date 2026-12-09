@@ -155,6 +155,15 @@ export interface Translations {
     removeCustomPhoto: string;
     uploadPhotoError: string;
     uploadPhotoSuccess: string;
+    startupSection: string;
+    startupDesc: string;
+    startupToggleLabel: string;
+    startupOn: string;
+    startupOff: string;
+    startupDesktopNote: string;
+    startupEnabledToast: string;
+    startupDisabledToast: string;
+    startupErrorToast: string;
   };
   orientation: {
     mobilePortraitTitle: string;
@@ -368,6 +377,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       removeCustomPhoto: 'Remove',
       uploadPhotoError: 'Please choose a valid image file (PNG, JPG, or WebP).',
       uploadPhotoSuccess: 'Custom portrait updated.',
+      startupSection: 'Launch on Startup',
+      startupDesc: 'Automatically open GLife whenever your computer starts up.',
+      startupToggleLabel: 'Start GLife with system',
+      startupOn: 'Enabled',
+      startupOff: 'Disabled',
+      startupDesktopNote: 'Applies directly to your OS startup settings in the GLife desktop app.',
+      startupEnabledToast: 'Launch on startup enabled.',
+      startupDisabledToast: 'Launch on startup disabled.',
+      startupErrorToast: 'Could not update system startup setting.',
     },
     orientation: {
       mobilePortraitTitle: 'Please rotate to Portrait',
@@ -646,6 +664,15 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       removeCustomPhoto: 'حذف عکس',
       uploadPhotoError: 'لطفاً یک فایل تصویر معتبر (PNG، JPG یا WebP) انتخاب کن.',
       uploadPhotoSuccess: 'تصویر پروفایل اختصاصی ذخیره شد.',
+      startupSection: 'اجرا هنگام روشن شدن سیستم',
+      startupDesc: 'با هر بار روشن شدن کامپیوتر، GLife به‌صورت خودکار اجرا شود.',
+      startupToggleLabel: 'اجرای خودکار با روشن شدن کامپیوتر',
+      startupOn: 'فعال',
+      startupOff: 'خاموش',
+      startupDesktopNote: 'این تنظیم در نسخه دسکتاپ GLife مستقیماً روی سیستم‌عامل اعمال می‌شود.',
+      startupEnabledToast: 'اجرای خودکار هنگام روشن شدن سیستم فعال شد.',
+      startupDisabledToast: 'اجرای خودکار هنگام روشن شدن سیستم خاموش شد.',
+      startupErrorToast: 'تغییر تنظیم اجرای خودکار سیستم با خطا مواجه شد.',
     },
     orientation: {
       mobilePortraitTitle: 'گوشی را به حالت عمودی بچرخان',

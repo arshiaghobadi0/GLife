@@ -5,6 +5,7 @@ import {
   Globe,
   HardDrive,
   ImagePlus,
+  Power,
   RefreshCw,
   RotateCcw,
   Sparkles,
@@ -31,6 +32,7 @@ interface ProfileSettingsViewProps {
   onRemoveCustomAvatar: () => void;
   onSetLanguage: (lang: Language) => void;
   onSetTheme: (theme: ThemeMode) => void;
+  onToggleLaunchOnStartup: (enabled: boolean) => void;
   onRest: () => void;
   onStartFreshDay: () => void;
   onExportBackup: () => void;
@@ -114,6 +116,7 @@ export function ProfileSettingsView({
   onRemoveCustomAvatar,
   onSetLanguage,
   onSetTheme,
+  onToggleLaunchOnStartup,
   onRest,
   onStartFreshDay,
   onExportBackup,
@@ -517,6 +520,60 @@ export function ProfileSettingsView({
                 );
               })}
             </div>
+          </section>
+
+          {/* Desktop Startup Control */}
+          <section className="gl-panel rounded-2xl p-5 space-y-3.5">
+            <div className="flex items-center gap-2">
+              <Power className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-[var(--gl-text)]">
+                {t.profile.startupSection}
+              </h2>
+            </div>
+            <p className="text-xs text-[var(--gl-text-secondary)] leading-relaxed">
+              {t.profile.startupDesc}
+            </p>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={state.launchOnStartup}
+              onClick={() => onToggleLaunchOnStartup(!state.launchOnStartup)}
+              className="w-full min-h-[52px] px-4 py-3 rounded-xl border text-start flex items-center justify-between gap-3 transition-colors cursor-pointer"
+              style={{
+                borderColor: state.launchOnStartup ? 'var(--gl-accent)' : 'var(--gl-border)',
+                backgroundColor: state.launchOnStartup
+                  ? 'var(--gl-accent-soft)'
+                  : 'var(--gl-surface-muted)',
+              }}
+            >
+              <div className="min-w-0">
+                <span className="block text-sm font-semibold text-[var(--gl-text)]">
+                  {t.profile.startupToggleLabel}
+                </span>
+                <span className="block text-[11px] text-[var(--gl-text-muted)] mt-0.5">
+                  {state.launchOnStartup ? t.profile.startupOn : t.profile.startupOff}
+                </span>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className={`w-11 h-6 rounded-full p-0.5 shrink-0 flex items-center transition-colors ${
+                  state.launchOnStartup ? 'justify-end' : 'justify-start'
+                }`}
+                style={{
+                  backgroundColor: state.launchOnStartup
+                    ? 'var(--gl-accent)'
+                    : 'var(--gl-border-strong)',
+                }}
+              >
+                <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
+              </span>
+            </button>
+
+            <p className="text-[11px] text-[var(--gl-text-muted)] leading-relaxed">
+              {t.profile.startupDesktopNote}
+            </p>
           </section>
 
           {/* Vitals & Day Controls */}

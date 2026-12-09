@@ -45,8 +45,17 @@ import {
   toggleHabitToday,
   toggleQuestSubtask,
 } from './utils/gameEngine';
-import { loadLocalState, normalizeTheme, saveLocalState } from './utils/storage';
-import { isTauriRuntime, saveNativeBackup } from './utils/tauriBridge';
+import {
+  loadLocalState,
+  normalizeLaunchOnStartup,
+  normalizeTheme,
+  saveLocalState,
+} from './utils/storage';
+import {
+  isTauriRuntime,
+  saveNativeBackup,
+  setNativeAutostartEnabled,
+} from './utils/tauriBridge';
 
 type PendingConfirm =
   | { kind: 'reset' }
@@ -84,6 +93,26 @@ export default function App() {
       root.classList.add('dark');
     }
   }, [lang, theme]);
+
+  // Sync OS launch-on-startup setting when running inside Tauri desktop shell
+  useEffect(() => {
+    if (!isTauriRuntime()) return;
+    let cancelled = false;
+    setNativeAutostartEnabled(state.launchOnStartup)
+      .then((actual) => {
+        if (!cancelled && typeof actual === 'boolean' && actual !== state.launchOnStartup) {
+          setState((prev) => ({ ...prev, launchOnStartup: actual }));
+        }
+      })
+      .catch(() => {
+        // Ignore startup sync errors on platforms where autostart is unsupported
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Sync once on desktop launch using initial stored preference
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Auto-dismiss feedback toast after 3.8s
   useEffect(() => {
@@ -259,7 +288,12 @@ export default function App() {
     if (!pendingConfirm) return;
     if (pendingConfirm.kind === 'reset') {
       const fresh = createInitialState(todayIso);
-      setState({ ...fresh, language: state.language, theme: state.theme });
+      setState({
+        ...fresh,
+        language: state.language,
+        theme: state.theme,
+        launchOnStartup: state.launchOnStartup,
+      });
       setFeedback({
         kind: 'info',
         messageEn: 'Progress reset to starter journey.',
@@ -282,7 +316,7 @@ export default function App() {
       }));
     }
     setPendingConfirm(null);
-  }, [pendingConfirm, todayIso, state.language, state.theme]);
+  }, [pendingConfirm, todayIso, state.language, state.theme, state.launchOnStartup]);
 
   const handleExportBackup = useCallback(async () => {
     const filename = `glife-backup-${todayIso}.json`;
@@ -327,10 +361,17 @@ export default function App() {
         });
         return;
       }
+      const nextLaunchOnStartup = normalizeLaunchOnStartup(parsed.launchOnStartup);
       setState({
         ...parsed,
         theme: normalizeTheme(parsed.theme),
+        launchOnStartup: nextLaunchOnStartup,
       });
+      if (isTauriRuntime()) {
+        setNativeAutostartEnabled(nextLaunchOnStartup).catch(() => {
+          // Ignore OS autostart sync error during backup import
+        });
+      }
       setFeedback({
         kind: 'success',
         messageEn: TRANSLATIONS.en.profile.importSuccess,
@@ -343,6 +384,35 @@ export default function App() {
         messageFa: TRANSLATIONS.fa.profile.importError,
       });
     }
+  }, []);
+
+  const handleToggleLaunchOnStartup = useCallback(async (nextEnabled: boolean) => {
+    setState((prev) => ({ ...prev, launchOnStartup: nextEnabled }));
+    if (isTauriRuntime()) {
+      try {
+        const applied = await setNativeAutostartEnabled(nextEnabled);
+        if (typeof applied === 'boolean' && applied !== nextEnabled) {
+          setState((prev) => ({ ...prev, launchOnStartup: applied }));
+        }
+      } catch {
+        setState((prev) => ({ ...prev, launchOnStartup: !nextEnabled }));
+        setFeedback({
+          kind: 'warning',
+          messageEn: TRANSLATIONS.en.profile.startupErrorToast,
+          messageFa: TRANSLATIONS.fa.profile.startupErrorToast,
+        });
+        return;
+      }
+    }
+    setFeedback({
+      kind: 'success',
+      messageEn: nextEnabled
+        ? TRANSLATIONS.en.profile.startupEnabledToast
+        : TRANSLATIONS.en.profile.startupDisabledToast,
+      messageFa: nextEnabled
+        ? TRANSLATIONS.fa.profile.startupEnabledToast
+        : TRANSLATIONS.fa.profile.startupDisabledToast,
+    });
   }, []);
 
   const navItems: { id: NavTab; label: string; mobileLabel: string; icon: typeof Sun }[] = [
@@ -626,6 +696,7 @@ export default function App() {
               onSetTheme={(nextTheme: ThemeMode) =>
                 setState((prev) => ({ ...prev, theme: nextTheme }))
               }
+              onToggleLaunchOnStartup={handleToggleLaunchOnStartup}
               onRest={handleRest}
               onStartFreshDay={handleStartFreshDay}
               onExportBackup={handleExportBackup}

@@ -3,6 +3,9 @@ use std::fs;
 use std::path::Path;
 use tauri::Manager;
 
+#[cfg(desktop)]
+use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
+
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct AppInfo {
@@ -46,6 +49,46 @@ fn get_app_info() -> AppInfo {
 }
 
 #[tauri::command]
+fn get_autostart_enabled(app: tauri::AppHandle) -> Result<bool, String> {
+    #[cfg(desktop)]
+    {
+        app.autolaunch()
+            .is_enabled()
+            .map_err(|err| format!("Failed to read autostart status: {err}"))
+    }
+    #[cfg(not(desktop))]
+    {
+        let _ = app;
+        Ok(false)
+    }
+}
+
+#[tauri::command]
+fn set_autostart_enabled(app: tauri::AppHandle, enabled: bool) -> Result<bool, String> {
+    #[cfg(desktop)]
+    {
+        let autolaunch = app.autolaunch();
+        if enabled {
+            autolaunch
+                .enable()
+                .map_err(|err| format!("Failed to enable autostart: {err}"))?;
+        } else {
+            autolaunch
+                .disable()
+                .map_err(|err| format!("Failed to disable autostart: {err}"))?;
+        }
+        autolaunch
+            .is_enabled()
+            .map_err(|err| format!("Failed to verify autostart status: {err}"))
+    }
+    #[cfg(not(desktop))]
+    {
+        let _ = (app, enabled);
+        Ok(false)
+    }
+}
+
+#[tauri::command]
 fn save_backup_to_app_data(
     app: tauri::AppHandle,
     filename: String,
@@ -74,10 +117,19 @@ fn save_backup_to_app_data(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
+    let builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
+
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_autostart::init(
+        MacosLauncher::LaunchAgent,
+        None,
+    ));
+
+    builder
         .invoke_handler(tauri::generate_handler![
             get_app_info,
+            get_autostart_enabled,
+            set_autostart_enabled,
             save_backup_to_app_data
         ])
         .run(tauri::generate_context!())

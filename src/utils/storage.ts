@@ -11,6 +11,10 @@ export function normalizeTheme(theme: unknown): ThemeMode {
   return 'dark';
 }
 
+export function normalizeLaunchOnStartup(value: unknown): boolean {
+  return typeof value === 'boolean' ? value : true;
+}
+
 export function loadLocalState(): AppState {
   const todayIso = getLocalIsoDate();
   try {
@@ -25,6 +29,7 @@ export function loadLocalState(): AppState {
     const sanitized: AppState = {
       ...parsed,
       theme: normalizeTheme(parsed.theme),
+      launchOnStartup: normalizeLaunchOnStartup(parsed.launchOnStartup),
     };
     return applyNewDayRollover(sanitized, todayIso);
   } catch {
