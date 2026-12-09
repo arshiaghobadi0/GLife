@@ -1,8 +1,8 @@
 # GLife
 
-**Turn daily habits and meaningful achievements into an exciting journey of growth.**
+**English** | [فارسی](README.fa.md)
 
-> **فارسی:** عادت‌های روزانه و دستاوردهای واقعی‌ات را به یک مسیر جذاب برای پیشرفت تبدیل کن.
+**Turn daily habits and meaningful achievements into an exciting journey of growth.**
 
 GLife is an offline-first, bilingual (**English LTR** & **Persian RTL**) personal growth and habit-tracking web application. Build daily habits, complete personal quests, earn XP and Coins, manage your HP and daily Energy, unlock badges, and redeem real-life rewards—all stored privately on your device with no account required.
 
@@ -14,7 +14,7 @@ GLife is an offline-first, bilingual (**English LTR** & **Persian RTL**) persona
 - **Unlimited Leveling & 7 Player Ranks** — Progressive XP curve (`100 + (level - 1) × 60` XP per level) with bonus Coins and full HP/Energy restoration on every level-up, plus 7 evolving rank titles from Level 1 to Level 13+.
 - **HP & Daily Energy System** — Stay mindful of daily effort with HP and Energy bars, plus daily reset and rest actions.
 - **Custom Reward Store** — Earn Coins from real effort and spend them on real-life rewards you define yourself.
-- **Stats, Badges & 7-Day XP Momentum** — Visualize weekly XP momentum with locale-aware weekday order (`Mon–Sun` in English, `شنبه–جمعه` in Persian), unlock milestone badges, and review your activity log.
+- **Stats, Badges & 7-Day XP Momentum** — Visualize weekly XP momentum with locale-aware weekday order (`Mon–Sun` in English, `Sat–Fri` in Persian), unlock milestone badges, and review your activity log.
 - **Customizable Player Portrait** — Choose from 4 built-in portraits or upload a custom photo directly from your device file manager (automatically center-cropped and compressed locally).
 - **4 Visual Themes** — Switch seamlessly between **Light**, **Dark**, **AMOLED**, and **Liquid Glass**.
 - **Bilingual Interface** — Full **English (LTR)** and **Persian (RTL)** support with `Vazirmatn` typography.
@@ -82,31 +82,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── tsconfig.json
 └── vite.config.ts
 ```
-
----
-
-<div dir="rtl">
-
-## معرفی فارسی (GLife)
-
-با **GLife**، رشد فردی و عادت‌های روزانه‌ات را به یک تجربه بازی‌وار و جذاب تبدیل کن.
-
-### امکانات کلیدی
-- **ثبت و پیگیری عادت‌های روزانه و مأموریت‌های شخصی** (با زیرمأموریت، سطح دشواری و تداوم روزانه)
-- **سیستم لول بی‌نهایت و ۷ عنوان بازیکن** به همراه دریافت XP، سکه و بازیابی کامل انرژی و HP در هر ارتقای سطح
-- **فروشگاه جوایز قابل شخصی‌سازی** برای تبدیل سکه‌ها به پاداش‌های واقعی
-- **آمار، نشان‌ها و نمودار ۷ روزه XP** (از شنبه تا جمعه در فارسی و از دوشنبه تا یک‌شنبه در انگلیسی)
-- **شخصی‌سازی پروفایل** با آواتارهای آماده یا آپلود تصویر دلخواه از فایل‌منیجر دستگاه
-- **چهار تم گرافیکی**: روشن (Light)، تاریک (Dark)، AMOLED و Liquid Glass
-- **ذخیره‌سازی کاملاً آفلاین و محلی** روی دستگاه به همراه خروجی و ورودی فایل پشتیبان (JSON)
-
-### اجرای محلی
-```bash
-npm install
-npm run dev
-```
-
-</div>
 
 ---
 
