@@ -88,9 +88,9 @@ npm run tauri:ios:dev
 npm run tauri:ios:build
 ```
 
-### Automated Native Releases
+### Automated Multi-Platform Releases
 
-Pushing a version tag (`v*`) or triggering the **Build Native Desktop Apps** workflow manually builds release bundles for Linux (`ubuntu-22.04`), macOS, and Windows via `.github/workflows/release-native.yml`.
+Pushing a version tag (`v*`) or triggering the **Release** workflow manually builds **Linux**, **Windows**, **macOS (Apple Silicon & Intel)**, and **Android (multi-ABI APKs)** under one shared version, generates `SHA256SUMS.txt` checksums, and attaches everything to a single GitHub Release via `.github/workflows/release.yml`.
 
 ## Architecture & Tech Stack
 
