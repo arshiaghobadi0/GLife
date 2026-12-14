@@ -49,24 +49,24 @@ const THEME_OPTIONS: {
 }[] = [
   {
     id: 'light',
-    canvasPreview: '#f5f6f8',
-    surfacePreview: '#ffffff',
-    accentPreview: '#059669',
-    borderPreview: '#d8dee8',
+    canvasPreview: '#ffffff',
+    surfacePreview: '#f3f4f8',
+    accentPreview: '#e8483c',
+    borderPreview: '#e6e8ef',
   },
   {
     id: 'dark',
-    canvasPreview: '#0e1218',
-    surfacePreview: '#18202c',
-    accentPreview: '#10b981',
-    borderPreview: '#2c384d',
+    canvasPreview: '#0f131a',
+    surfacePreview: '#1b2331',
+    accentPreview: '#f26457',
+    borderPreview: '#263144',
   },
   {
     id: 'amoled',
     canvasPreview: '#000000',
-    surfacePreview: '#090b0e',
-    accentPreview: '#10b981',
-    borderPreview: '#222833',
+    surfacePreview: '#11151d',
+    accentPreview: '#ff6b60',
+    borderPreview: '#1e2532',
   },
 ];
 
@@ -190,15 +190,19 @@ export function ProfileSettingsView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--gl-text)]">
+        <h1
+          className={`text-3xl sm:text-[34px] font-extrabold tracking-tight leading-none text-[var(--gl-coral)] ${
+            lang === 'en' ? 'uppercase' : ''
+          }`}
+        >
           {t.profile.title}
         </h1>
-        <p className="mt-1 text-sm text-[var(--gl-text-secondary)]">{t.profile.subtitle}</p>
+        <p className="mt-1.5 text-sm text-[var(--gl-text-secondary)]">{t.profile.subtitle}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Player Identity Card */}
-        <section className="lg:col-span-7 gl-panel rounded-2xl p-6 space-y-6">
+        <section className="lg:col-span-7 rounded-2xl bg-[var(--gl-tile-bg)] p-6 space-y-6">
           <div className="flex items-center gap-4 pb-5 border-b gl-divider">
             <AvatarImg
               avatarId={avatarId}
@@ -404,10 +408,9 @@ export function ProfileSettingsView({
             <div className="pt-2">
               <button
                 type="submit"
-                className="min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer text-white"
                 style={{
-                  backgroundColor: 'var(--gl-accent)',
-                  color: 'var(--gl-accent-ink)',
+                  backgroundColor: 'var(--gl-coral)',
                 }}
               >
                 {t.profile.saveProfile}
@@ -417,9 +420,9 @@ export function ProfileSettingsView({
         </section>
 
         {/* Appearance, Language, Vitals & Local Backup Column */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-5">
           {/* Language Switcher */}
-          <section className="gl-panel rounded-2xl p-5 space-y-3.5">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3.5">
             <div className="flex items-center gap-2">
               <Globe className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
               <h2 className="text-sm font-semibold text-[var(--gl-text)]">
@@ -460,7 +463,7 @@ export function ProfileSettingsView({
           </section>
 
           {/* 3-Theme Selector */}
-          <section className="gl-panel rounded-2xl p-5 space-y-3.5">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3.5">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
               <h2 className="text-sm font-semibold text-[var(--gl-text)]">
@@ -523,7 +526,7 @@ export function ProfileSettingsView({
           </section>
 
           {/* Desktop Startup Control */}
-          <section className="gl-panel rounded-2xl p-5 space-y-3.5">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3.5">
             <div className="flex items-center gap-2">
               <Power className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
               <h2 className="text-sm font-semibold text-[var(--gl-text)]">
@@ -577,7 +580,7 @@ export function ProfileSettingsView({
           </section>
 
           {/* Vitals & Day Controls */}
-          <section className="gl-panel rounded-2xl p-5 space-y-3">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[var(--gl-text)]">
               {t.profile.vitalsSection}
             </h2>
@@ -602,7 +605,7 @@ export function ProfileSettingsView({
           </section>
 
           {/* Local Device Data Backup */}
-          <section className="gl-panel rounded-2xl p-5 space-y-3">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3">
             <div className="flex items-center gap-2">
               <HardDrive className="w-4 h-4 text-[var(--gl-accent)]" aria-hidden="true" />
               <h2 className="text-sm font-semibold text-[var(--gl-text)]">

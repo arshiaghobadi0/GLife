@@ -30,14 +30,14 @@ export function FeedbackToast({ feedback, lang, onDismiss }: FeedbackToastProps)
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 lg:bottom-6 end-4 lg:end-6 z-50 max-w-sm w-[calc(100vw-2rem)] gl-panel rounded-2xl p-4 flex items-start gap-3 transition-all duration-200"
+      className="fixed bottom-[132px] lg:bottom-7 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[calc(100vw-2rem)] gl-sidebar-card rounded-2xl px-4 py-3.5 flex items-start gap-3 transition-all duration-200"
       style={{
         borderColor:
           feedback.kind === 'levelup'
             ? 'var(--gl-coin)'
             : feedback.kind === 'warning'
               ? 'var(--gl-hp)'
-              : 'var(--gl-border-strong)',
+              : 'var(--gl-border)',
       }}
     >
       <div className="mt-0.5">{icon}</div>

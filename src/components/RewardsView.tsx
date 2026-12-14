@@ -5,6 +5,7 @@ import { AppState, RewardItem } from '../types/glife';
 
 interface RewardsViewProps {
   state: AppState;
+  searchQuery?: string;
   onRedeem: (rewardId: string) => void;
   onEditReward: (reward: RewardItem) => void;
   onDeleteReward: (reward: RewardItem) => void;
@@ -14,6 +15,7 @@ type RewardFilter = 'all' | RewardItem['category'];
 
 export function RewardsView({
   state,
+  searchQuery = '',
   onRedeem,
   onEditReward,
   onDeleteReward,
@@ -21,25 +23,43 @@ export function RewardsView({
   const { language: lang, player, rewards, activityLog } = state;
   const t = TRANSLATIONS[lang];
   const [filter, setFilter] = useState<RewardFilter>('all');
+  const query = searchQuery.trim().toLowerCase();
 
-  const filtered =
-    filter === 'all' ? rewards : rewards.filter((r) => r.category === filter);
+  const filtered = rewards.filter((r) => {
+    if (filter !== 'all' && r.category !== filter) return false;
+    if (!query) return true;
+    const title = localizeSeedText(
+      lang,
+      r.title,
+      r.seedKey ? `${r.seedKey}.title` : undefined
+    ).toLowerCase();
+    const desc = localizeSeedText(
+      lang,
+      r.description ?? '',
+      r.seedKey ? `${r.seedKey}.desc` : undefined
+    ).toLowerCase();
+    return title.includes(query) || desc.includes(query);
+  });
 
   const redemptionLogs = activityLog.filter((l) => l.type === 'reward');
 
   return (
     <div className="space-y-6">
-      {/* Header & Coin Balance */}
+      {/* Bold Coral Header & Coin Balance */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--gl-text)]">
+          <h1
+            className={`text-3xl sm:text-[34px] font-extrabold tracking-tight leading-none text-[var(--gl-coral)] ${
+              lang === 'en' ? 'uppercase' : ''
+            }`}
+          >
             {t.store.title}
           </h1>
-          <p className="mt-1 text-sm text-[var(--gl-text-secondary)]">{t.store.subtitle}</p>
+          <p className="mt-1.5 text-sm text-[var(--gl-text-secondary)]">{t.store.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="gl-panel rounded-xl px-4 py-2.5 flex items-center gap-2.5">
+          <div className="rounded-2xl bg-[var(--gl-tile-bg)] px-4 py-2.5 flex items-center gap-2.5">
             <Coins className="w-5 h-5 text-[var(--gl-coin)]" aria-hidden="true" />
             <div>
               <p className="text-[11px] text-[var(--gl-text-muted)] leading-none">
@@ -53,7 +73,7 @@ export function RewardsView({
         </div>
       </div>
 
-      {/* Category Filter Tabs */}
+      {/* Category Filter Buttons */}
       <div
         role="group"
         aria-label={lang === 'fa' ? 'فیلتر فروشگاه' : 'Filter reward categories'}
@@ -73,10 +93,10 @@ export function RewardsView({
             type="button"
             onClick={() => setFilter(val)}
             aria-pressed={filter === val}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[34px] px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               filter === val
-                ? 'border-[var(--gl-accent)] bg-[var(--gl-accent-soft)] text-[var(--gl-accent)]'
-                : 'border-[var(--gl-border)] text-[var(--gl-text-secondary)] hover:bg-[var(--gl-surface-hover)]'
+                ? 'bg-[var(--gl-coral)] text-white'
+                : 'bg-[var(--gl-tile-bg)] text-[var(--gl-text-secondary)] hover:bg-[var(--gl-tile-hover)]'
             }`}
           >
             {label}
@@ -86,7 +106,7 @@ export function RewardsView({
 
       {/* Reward Grid */}
       {filtered.length === 0 ? (
-        <div className="gl-panel rounded-2xl p-10 text-center">
+        <div className="rounded-2xl bg-[var(--gl-tile-bg)] p-10 text-center">
           <p className="text-sm text-[var(--gl-text-secondary)]">{t.store.noRewardsMatch}</p>
         </div>
       ) : (
@@ -110,7 +130,7 @@ export function RewardsView({
             return (
               <article
                 key={reward.id}
-                className="gl-panel rounded-2xl p-5 flex flex-col justify-between gap-4"
+                className="gl-task-card rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
@@ -130,7 +150,7 @@ export function RewardsView({
                         type="button"
                         onClick={() => onEditReward(reward)}
                         aria-label={`${t.actions.edit} "${title}"`}
-                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[var(--gl-text-muted)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-surface-muted)] cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--gl-text-muted)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-surface)] cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -138,14 +158,14 @@ export function RewardsView({
                         type="button"
                         onClick={() => onDeleteReward(reward)}
                         aria-label={`${t.actions.delete} "${title}"`}
-                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[var(--gl-text-muted)] hover:text-[var(--gl-hp)] hover:bg-[var(--gl-hp-soft)] cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--gl-text-muted)] hover:text-[var(--gl-hp)] hover:bg-[var(--gl-hp-soft)] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
 
-                  <h2 className="text-base font-semibold text-[var(--gl-text)] leading-snug">
+                  <h2 className="text-base font-bold text-[var(--gl-text)] leading-snug">
                     {title}
                   </h2>
 
@@ -184,15 +204,15 @@ export function RewardsView({
                     onClick={() => onRedeem(reward.id)}
                     disabled={!affordable}
                     aria-label={`${t.actions.redeem} "${title}"`}
-                    className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:cursor-not-allowed disabled:opacity-55"
                     style={
                       affordable
                         ? {
-                            backgroundColor: 'var(--gl-accent)',
-                            color: 'var(--gl-accent-ink)',
+                            backgroundColor: 'var(--gl-coral)',
+                            color: '#ffffff',
                           }
                         : {
-                            backgroundColor: 'var(--gl-surface-muted)',
+                            backgroundColor: 'var(--gl-surface)',
                             color: 'var(--gl-text-muted)',
                           }
                     }
@@ -209,10 +229,10 @@ export function RewardsView({
       )}
 
       {/* Redemption History */}
-      <section className="gl-panel rounded-2xl overflow-hidden">
+      <section className="rounded-2xl bg-[var(--gl-tile-bg)] overflow-hidden">
         <div className="px-5 py-3.5 border-b gl-divider flex items-center gap-2">
           <ShoppingBag className="w-4 h-4 text-[var(--gl-coin)]" aria-hidden="true" />
-          <h2 className="text-sm font-semibold text-[var(--gl-text)]">
+          <h2 className="text-sm font-bold text-[var(--gl-text)]">
             {t.store.redemptionHistory}
           </h2>
         </div>

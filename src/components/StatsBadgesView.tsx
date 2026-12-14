@@ -104,14 +104,18 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--gl-text)]">
+        <h1
+          className={`text-3xl sm:text-[34px] font-extrabold tracking-tight leading-none text-[var(--gl-coral)] ${
+            lang === 'en' ? 'uppercase' : ''
+          }`}
+        >
           {t.stats.title}
         </h1>
-        <p className="mt-1 text-sm text-[var(--gl-text-secondary)]">{t.stats.subtitle}</p>
+        <p className="mt-1.5 text-sm text-[var(--gl-text-secondary)]">{t.stats.subtitle}</p>
       </div>
 
       {/* KPI Strip */}
-      <section className="gl-panel rounded-2xl overflow-hidden">
+      <section className="rounded-2xl bg-[var(--gl-tile-bg)] overflow-hidden">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse gl-divider">
           {kpis.map((item) => (
             <div key={item.label} className="p-4">
@@ -130,7 +134,7 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
       {/* Analytics Row: 7-Day XP Bar Chart + Category Breakdown & 14-Day Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* 7-Day XP Momentum */}
-        <section className="lg:col-span-7 gl-panel rounded-2xl p-5 flex flex-col gap-5">
+        <section className="lg:col-span-7 rounded-2xl bg-[var(--gl-tile-bg)] p-5 flex flex-col gap-5">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-base font-semibold text-[var(--gl-text)]">
               {t.stats.last7DaysXp}
@@ -227,7 +231,7 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
 
         {/* Right Column: 14-Day Grid + Category Focus */}
         <div className="lg:col-span-5 space-y-6">
-          <section className="gl-panel rounded-2xl p-5 space-y-3.5">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-[var(--gl-text)]">
                 {t.stats.consistency14Days}
@@ -284,7 +288,7 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
             </div>
           </section>
 
-          <section className="gl-panel rounded-2xl p-5 space-y-3">
+          <section className="rounded-2xl bg-[var(--gl-tile-bg)] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[var(--gl-text)]">
               {t.stats.categoryFocus}
             </h2>
@@ -368,9 +372,9 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
             return (
               <article
                 key={badge.id}
-                className="gl-panel rounded-2xl p-4 flex flex-col justify-between gap-3"
+                className="rounded-2xl bg-[var(--gl-tile-bg)] p-4 flex flex-col justify-between gap-3 border"
                 style={{
-                  borderColor: isUnlocked ? 'var(--gl-coin)' : 'var(--gl-border)',
+                  borderColor: isUnlocked ? 'var(--gl-coin)' : 'transparent',
                 }}
               >
                 <div className="flex items-start gap-3">
@@ -431,7 +435,7 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
       </section>
 
       {/* Activity Timeline */}
-      <section className="gl-panel rounded-2xl overflow-hidden">
+      <section className="rounded-2xl bg-[var(--gl-tile-bg)] overflow-hidden">
         <div className="px-5 py-3.5 border-b gl-divider">
           <h2 className="text-sm font-semibold text-[var(--gl-text)]">
             {t.stats.activityTimeline}
@@ -457,15 +461,31 @@ export function StatsBadgesView({ state, todayIso }: StatsBadgesViewProps) {
                       {formatShortDate(entry.date, lang)}
                     </p>
                   </div>
-                  <div className="font-data text-[var(--gl-text-secondary)] shrink-0 text-end">
-                    {entry.xpDelta ? `+${formatNumber(entry.xpDelta, lang)} XP` : ''}
-                    {entry.xpDelta && entry.coinDelta ? ' · ' : ''}
-                    {entry.coinDelta
-                      ? `${entry.coinDelta > 0 ? '+' : ''}${formatNumber(entry.coinDelta, lang)} ${t.vitals.coins}`
-                      : ''}
-                    {entry.hpDelta
-                      ? `${entry.xpDelta || entry.coinDelta ? ' · ' : ''}${entry.hpDelta > 0 ? '+' : ''}${formatNumber(entry.hpDelta, lang)} HP`
-                      : ''}
+                  <div className="inline-flex items-center gap-1.5 font-data text-[var(--gl-text-secondary)] shrink-0 text-end">
+                    {entry.xpDelta ? (
+                      <span dir="ltr">+{formatNumber(entry.xpDelta, lang)} XP</span>
+                    ) : null}
+                    {entry.xpDelta && entry.coinDelta ? <span aria-hidden="true">·</span> : null}
+                    {entry.coinDelta ? (
+                      <span>
+                        <span dir="ltr">
+                          {entry.coinDelta > 0 ? '+' : ''}
+                          {formatNumber(entry.coinDelta, lang)}
+                        </span>{' '}
+                        {t.vitals.coins}
+                      </span>
+                    ) : null}
+                    {entry.hpDelta ? (
+                      <>
+                        {(entry.xpDelta || entry.coinDelta) && (
+                          <span aria-hidden="true">·</span>
+                        )}
+                        <span dir="ltr">
+                          {entry.hpDelta > 0 ? '+' : ''}
+                          {formatNumber(entry.hpDelta, lang)} HP
+                        </span>
+                      </>
+                    ) : null}
                   </div>
                 </li>
               );

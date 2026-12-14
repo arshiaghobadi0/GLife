@@ -10,6 +10,17 @@ export interface Translations {
     stats: string;
     profile: string;
   };
+  sidebar: {
+    myLists: string;
+    tags: string;
+    allTags: string;
+    smartToday: string;
+    smartGrowth: string;
+    smartYourDay: string;
+    smartRewards: string;
+    searchPlaceholder: string;
+    clearFilters: string;
+  };
   actions: {
     newQuest: string;
     newHabit: string;
@@ -71,6 +82,12 @@ export interface Translations {
     setbackAria: string;
     completeAria: string;
     undoAria: string;
+    columnTodo: string;
+    columnQuests: string;
+    columnDone: string;
+    quickAddHabitPlaceholder: string;
+    quickAddQuestPlaceholder: string;
+    noDoneToday: string;
   };
   questsPage: {
     title: string;
@@ -221,6 +238,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       stats: 'Badges & Stats',
       profile: 'Profile & Themes',
     },
+    sidebar: {
+      myLists: 'My Lists',
+      tags: 'Tags',
+      allTags: 'All Tags',
+      smartToday: 'Today',
+      smartGrowth: 'Growth',
+      smartYourDay: 'Your Day',
+      smartRewards: 'Rewards',
+      searchPlaceholder: 'Search',
+      clearFilters: 'Clear filter',
+    },
     actions: {
       newQuest: 'New Quest',
       newHabit: 'New Habit',
@@ -293,6 +321,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       setbackAria: 'Log a missed setback for',
       completeAria: 'Complete',
       undoAria: 'Undo completion for',
+      columnTodo: 'TO DO',
+      columnQuests: 'QUESTS',
+      columnDone: 'DONE TODAY',
+      quickAddHabitPlaceholder: 'Add a daily habit...',
+      quickAddQuestPlaceholder: 'Add a personal quest...',
+      noDoneToday: 'Completed habits appear here.',
     },
     questsPage: {
       title: 'Quests & Habits',
@@ -508,6 +542,17 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       stats: 'آمار و نشان‌ها',
       profile: 'پروفایل و تم',
     },
+    sidebar: {
+      myLists: 'لیست‌های من',
+      tags: 'برچسب‌ها',
+      allTags: 'همه برچسب‌ها',
+      smartToday: 'امروز',
+      smartGrowth: 'مسیر رشد',
+      smartYourDay: 'تداوم روز',
+      smartRewards: 'جوایز',
+      searchPlaceholder: 'جستجو',
+      clearFilters: 'پاک کردن فیلتر',
+    },
     actions: {
       newQuest: 'مأموریت جدید',
       newHabit: 'عادت جدید',
@@ -580,6 +625,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       setbackAria: 'ثبت لغزش برای',
       completeAria: 'تکمیل',
       undoAria: 'لغو تکمیل',
+      columnTodo: 'برای انجام',
+      columnQuests: 'مأموریت‌ها',
+      columnDone: 'انجام‌شده امروز',
+      quickAddHabitPlaceholder: 'افزودن عادت روزانه...',
+      quickAddQuestPlaceholder: 'افزودن مأموریت جدید...',
+      noDoneToday: 'عادت‌های تکمیل‌شده امروز اینجا نمایش داده می‌شوند.',
     },
     questsPage: {
       title: 'مأموریت‌ها و عادت‌ها',

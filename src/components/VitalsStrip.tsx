@@ -21,29 +21,29 @@ export function VitalsStrip({ player, lang, onRest, onOpenStore }: VitalsStripPr
   return (
     <section
       aria-label={lang === 'fa' ? 'وضعیت بازیکن' : 'Player Vitals'}
-      className="gl-panel rounded-2xl overflow-hidden"
+      className="rounded-2xl bg-[var(--gl-border)]/70 overflow-hidden"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse gl-divider">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-px">
         {/* Level & XP */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-[var(--gl-tile-bg)] px-4 py-3.5 flex flex-col justify-between gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <p className="text-xs font-medium text-[var(--gl-text-muted)]">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--gl-text-muted)] truncate">
                 {t.vitals.level} {formatNumber(player.level, lang)} · {rankTitle}
               </p>
-              <p className="mt-1 text-2xl font-bold font-data text-[var(--gl-text)]">
+              <p className="mt-0.5 text-lg font-bold font-data text-[var(--gl-text)]">
                 {formatNumber(player.xp, lang)}
-                <span className="text-sm font-normal text-[var(--gl-text-muted)]">
+                <span className="text-xs font-normal text-[var(--gl-text-muted)]">
                   {' '}
                   / {formatNumber(nextLevelXp, lang)} {t.vitals.xp}
                 </span>
               </p>
             </div>
-            <span className="text-xs font-data font-medium text-[var(--gl-accent)]">
+            <span className="text-[11px] font-data font-semibold text-[var(--gl-accent)] shrink-0">
               {formatNumber(xpPct, lang)}%
             </span>
           </div>
-          <div className="h-2 rounded-full bg-[var(--gl-surface-muted)] overflow-hidden">
+          <div className="h-1.5 rounded-full bg-[var(--gl-border)]/70 overflow-hidden">
             <div
               className="h-full rounded-full transition-transform duration-300 origin-left rtl:origin-right"
               style={{
@@ -56,27 +56,27 @@ export function VitalsStrip({ player, lang, onRest, onOpenStore }: VitalsStripPr
         </div>
 
         {/* HP Vitality */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-[var(--gl-tile-bg)] px-4 py-3.5 flex flex-col justify-between gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <p className="text-xs font-medium text-[var(--gl-text-muted)] flex items-center gap-1.5">
-                <Heart className="w-3.5 h-3.5 text-[var(--gl-hp)]" aria-hidden="true" />
-                {t.vitals.hp}
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--gl-text-muted)] flex items-center gap-1">
+                <Heart className="w-3 h-3 text-[var(--gl-hp)] shrink-0" aria-hidden="true" />
+                <span className="truncate">{t.vitals.hp}</span>
               </p>
-              <p className="mt-1 text-2xl font-bold font-data text-[var(--gl-text)]">
+              <p className="mt-0.5 text-lg font-bold font-data text-[var(--gl-text)]">
                 {formatNumber(player.hp, lang)}
-                <span className="text-sm font-normal text-[var(--gl-text-muted)]">
+                <span className="text-xs font-normal text-[var(--gl-text-muted)]">
                   {' '}
                   / {formatNumber(player.maxHp, lang)}
                 </span>
               </p>
             </div>
-            <span className="text-xs text-[var(--gl-text-muted)] flex items-center gap-1 font-data">
-              <Flame className="w-3.5 h-3.5 text-[var(--gl-coin)]" aria-hidden="true" />
+            <span className="text-[11px] text-[var(--gl-text-muted)] flex items-center gap-1 font-data shrink-0">
+              <Flame className="w-3 h-3 text-[var(--gl-coral)]" aria-hidden="true" />
               {formatNumber(player.currentStreak, lang)} {t.vitals.days}
             </span>
           </div>
-          <div className="h-2 rounded-full bg-[var(--gl-surface-muted)] overflow-hidden">
+          <div className="h-1.5 rounded-full bg-[var(--gl-border)]/70 overflow-hidden">
             <div
               className="h-full rounded-full transition-transform duration-300 origin-left rtl:origin-right"
               style={{
@@ -89,16 +89,16 @@ export function VitalsStrip({ player, lang, onRest, onOpenStore }: VitalsStripPr
         </div>
 
         {/* Daily Energy */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-[var(--gl-tile-bg)] px-4 py-3.5 flex flex-col justify-between gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <p className="text-xs font-medium text-[var(--gl-text-muted)] flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-[var(--gl-energy)]" aria-hidden="true" />
-                {t.vitals.energy}
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--gl-text-muted)] flex items-center gap-1">
+                <Zap className="w-3 h-3 text-[var(--gl-energy)] shrink-0" aria-hidden="true" />
+                <span className="truncate">{t.vitals.energy}</span>
               </p>
-              <p className="mt-1 text-2xl font-bold font-data text-[var(--gl-text)]">
+              <p className="mt-0.5 text-lg font-bold font-data text-[var(--gl-text)]">
                 {formatNumber(player.energy, lang)}
-                <span className="text-sm font-normal text-[var(--gl-text-muted)]">
+                <span className="text-xs font-normal text-[var(--gl-text-muted)]">
                   {' '}
                   / {formatNumber(player.maxEnergy, lang)}
                 </span>
@@ -107,12 +107,12 @@ export function VitalsStrip({ player, lang, onRest, onOpenStore }: VitalsStripPr
             <button
               type="button"
               onClick={onRest}
-              className="text-xs font-medium text-[var(--gl-energy)] hover:underline whitespace-nowrap shrink-0 py-1 px-1.5 -me-1.5 rounded-md"
+              className="text-[11px] font-semibold text-[var(--gl-energy)] hover:underline whitespace-nowrap shrink-0 py-0.5 cursor-pointer"
             >
               {lang === 'fa' ? '+ استراحت' : '+ Rest'}
             </button>
           </div>
-          <div className="h-2 rounded-full bg-[var(--gl-surface-muted)] overflow-hidden">
+          <div className="h-1.5 rounded-full bg-[var(--gl-border)]/70 overflow-hidden">
             <div
               className="h-full rounded-full transition-transform duration-300 origin-left rtl:origin-right"
               style={{
@@ -125,26 +125,26 @@ export function VitalsStrip({ player, lang, onRest, onOpenStore }: VitalsStripPr
         </div>
 
         {/* Coins Treasury */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-[var(--gl-tile-bg)] px-4 py-3.5 flex flex-col justify-between gap-2">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <p className="text-xs font-medium text-[var(--gl-text-muted)] flex items-center gap-1.5">
-                <Coins className="w-3.5 h-3.5 text-[var(--gl-coin)]" aria-hidden="true" />
-                {t.vitals.coins}
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-[var(--gl-text-muted)] flex items-center gap-1">
+                <Coins className="w-3 h-3 text-[var(--gl-coin)] shrink-0" aria-hidden="true" />
+                <span className="truncate">{t.vitals.coins}</span>
               </p>
-              <p className="mt-1 text-2xl font-bold font-data text-[var(--gl-text)]">
+              <p className="mt-0.5 text-lg font-bold font-data text-[var(--gl-text)]">
                 {formatNumber(player.coins, lang)}
               </p>
             </div>
             <button
               type="button"
               onClick={onOpenStore}
-              className="text-xs font-medium text-[var(--gl-coin)] hover:underline whitespace-nowrap shrink-0 py-1 px-1.5 -me-1.5 rounded-md"
+              className="text-[11px] font-semibold text-[var(--gl-coin)] hover:underline whitespace-nowrap shrink-0 py-0.5 cursor-pointer"
             >
               {t.nav.store}
             </button>
           </div>
-          <p className="text-xs text-[var(--gl-text-muted)] truncate">
+          <p className="text-[11px] text-[var(--gl-text-muted)] truncate">
             {player.energy <= 20
               ? t.vitals.energyLowWarning
               : `${t.stats.coinsEarned}: ${formatNumber(player.totalCoinsEarned, lang)}`}

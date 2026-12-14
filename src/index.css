@@ -7,74 +7,113 @@
 
 :root,
 [data-theme="light"] {
-  --gl-canvas: #f5f6f8;
+  --gl-canvas: #ffffff;
   --gl-canvas-gradient: none;
   --gl-surface: #ffffff;
-  --gl-surface-muted: #f0f2f5;
-  --gl-surface-hover: #f8fafc;
-  --gl-border: #e3e7ee;
-  --gl-border-strong: #cbd2de;
-  --gl-text: #111827;
-  --gl-text-secondary: #4b5563;
-  --gl-text-muted: #6b7280;
-  --gl-accent: #059669;
-  --gl-accent-hover: #047857;
-  --gl-accent-soft: rgba(5, 150, 105, 0.1);
+  --gl-surface-muted: #f2f3f7;
+  --gl-surface-hover: #eaecf2;
+  --gl-sidebar-bg: #ffffff;
+  --gl-sidebar-border: #eceef4;
+  --gl-sidebar-shadow: 0 10px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --gl-tile-bg: #f3f4f8;
+  --gl-tile-hover: #eaecf3;
+  --gl-border: #e6e8ef;
+  --gl-border-strong: #c9cedb;
+  --gl-text: #14171f;
+  --gl-text-secondary: #4e5668;
+  --gl-text-muted: #7b8498;
+  --gl-coral: #e8483c;
+  --gl-coral-hover: #d33a2e;
+  --gl-coral-soft: rgba(232, 72, 60, 0.11);
+  --gl-coral-ink: #ffffff;
+  --gl-accent: #10b981;
+  --gl-accent-hover: #059669;
+  --gl-accent-soft: rgba(16, 185, 129, 0.12);
   --gl-accent-ink: #ffffff;
-  --gl-coin: #b45309;
-  --gl-coin-soft: rgba(217, 119, 6, 0.12);
-  --gl-hp: #dc2626;
-  --gl-hp-soft: rgba(220, 38, 38, 0.11);
-  --gl-energy: #0284c7;
-  --gl-energy-soft: rgba(2, 132, 199, 0.11);
+  --gl-smart-blue: #57a4e8;
+  --gl-smart-green: #63c785;
+  --gl-smart-coral: #e76d66;
+  --gl-smart-amber: #f2b35d;
+  --gl-coin: #c27803;
+  --gl-coin-soft: rgba(242, 179, 93, 0.18);
+  --gl-hp: #e03e36;
+  --gl-hp-soft: rgba(224, 62, 54, 0.11);
+  --gl-energy: #2584d6;
+  --gl-energy-soft: rgba(87, 164, 232, 0.15);
   --gl-backdrop-blur: 0px;
   --gl-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --gl-nav-bg: rgba(255, 255, 255, 0.92);
+  --gl-nav-bg: rgba(255, 255, 255, 0.94);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --gl-canvas: #0e1218;
+  --gl-canvas: #0f131a;
   --gl-canvas-gradient: none;
-  --gl-surface: #151b24;
-  --gl-surface-muted: #1c2431;
-  --gl-surface-hover: #212a38;
-  --gl-border: #253042;
-  --gl-border-strong: #37455c;
-  --gl-text: #f1f5f9;
-  --gl-text-secondary: #b6c2d3;
-  --gl-text-muted: #8494aa;
+  --gl-surface: #161c26;
+  --gl-surface-muted: #1d2533;
+  --gl-surface-hover: #242e40;
+  --gl-sidebar-bg: #151b25;
+  --gl-sidebar-border: #253044;
+  --gl-sidebar-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --gl-tile-bg: #1b2331;
+  --gl-tile-hover: #232d3f;
+  --gl-border: #263144;
+  --gl-border-strong: #3a4a66;
+  --gl-text: #f3f6fb;
+  --gl-text-secondary: #b7c3d6;
+  --gl-text-muted: #8494ad;
+  --gl-coral: #f26457;
+  --gl-coral-hover: #e15245;
+  --gl-coral-soft: rgba(242, 100, 87, 0.15);
+  --gl-coral-ink: #ffffff;
   --gl-accent: #10b981;
   --gl-accent-hover: #059669;
-  --gl-accent-soft: rgba(16, 185, 129, 0.14);
+  --gl-accent-soft: rgba(16, 185, 129, 0.15);
   --gl-accent-ink: #032117;
-  --gl-coin: #f59e0b;
-  --gl-coin-soft: rgba(245, 158, 11, 0.14);
-  --gl-hp: #f43f5e;
-  --gl-hp-soft: rgba(244, 63, 94, 0.14);
-  --gl-energy: #38bdf8;
-  --gl-energy-soft: rgba(56, 189, 248, 0.14);
+  --gl-smart-blue: #3b8ad1;
+  --gl-smart-green: #3fa86a;
+  --gl-smart-coral: #d45952;
+  --gl-smart-amber: #d4943e;
+  --gl-coin: #f5b64c;
+  --gl-coin-soft: rgba(245, 182, 76, 0.15);
+  --gl-hp: #f87171;
+  --gl-hp-soft: rgba(248, 113, 113, 0.15);
+  --gl-energy: #60a5fa;
+  --gl-energy-soft: rgba(96, 165, 250, 0.15);
   --gl-backdrop-blur: 0px;
   --gl-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-  --gl-nav-bg: rgba(21, 27, 36, 0.92);
+  --gl-nav-bg: rgba(15, 19, 26, 0.92);
   color-scheme: dark;
 }
 
 [data-theme="amoled"] {
   --gl-canvas: #000000;
   --gl-canvas-gradient: none;
-  --gl-surface: #080a0d;
-  --gl-surface-muted: #11151b;
-  --gl-surface-hover: #171c24;
-  --gl-border: #1e242e;
-  --gl-border-strong: #2f3847;
+  --gl-surface: #090b0f;
+  --gl-surface-muted: #12161e;
+  --gl-surface-hover: #191f2a;
+  --gl-sidebar-bg: #080a0e;
+  --gl-sidebar-border: #1e2532;
+  --gl-sidebar-shadow: 0 0 0 1px #1e2532;
+  --gl-tile-bg: #11151d;
+  --gl-tile-hover: #181e29;
+  --gl-border: #1e2532;
+  --gl-border-strong: #323c4e;
   --gl-text: #f8fafc;
   --gl-text-secondary: #cbd5e1;
   --gl-text-muted: #8b9bb0;
+  --gl-coral: #ff6b60;
+  --gl-coral-hover: #f2574c;
+  --gl-coral-soft: rgba(255, 107, 96, 0.16);
+  --gl-coral-ink: #ffffff;
   --gl-accent: #10b981;
   --gl-accent-hover: #34d399;
   --gl-accent-soft: rgba(16, 185, 129, 0.16);
   --gl-accent-ink: #021c14;
+  --gl-smart-blue: #3888d4;
+  --gl-smart-green: #38a868;
+  --gl-smart-coral: #d9554e;
+  --gl-smart-amber: #d9953b;
   --gl-coin: #fbbf24;
   --gl-coin-soft: rgba(251, 191, 36, 0.16);
   --gl-hp: #fb7185;
@@ -140,25 +179,36 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--gl-accent);
+    outline: 2px solid var(--gl-coral);
     outline-offset: 2px;
   }
 }
 
 /* Structural surface classes synced to active theme */
+.gl-sidebar-card {
+  background-color: var(--gl-sidebar-bg);
+  border: 1px solid var(--gl-sidebar-border);
+  box-shadow: var(--gl-sidebar-shadow);
+}
+
+.gl-task-card {
+  background-color: var(--gl-tile-bg);
+  transition: background-color 150ms ease;
+}
+
+.gl-task-card:hover {
+  background-color: var(--gl-tile-hover);
+}
+
 .gl-panel {
   background-color: var(--gl-surface);
   border: 1px solid var(--gl-border);
   box-shadow: var(--gl-shadow);
-  backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(145%);
-  -webkit-backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(145%);
 }
 
 .gl-panel-muted {
   background-color: var(--gl-surface-muted);
   border: 1px solid var(--gl-border);
-  backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(135%);
-  -webkit-backdrop-filter: blur(var(--gl-backdrop-blur)) saturate(135%);
 }
 
 .gl-nav-surface {
@@ -174,7 +224,7 @@
 }
 
 .gl-input {
-  background-color: var(--gl-surface-muted);
+  background-color: var(--gl-surface);
   border: 1px solid var(--gl-border);
   color: var(--gl-text);
 }
@@ -184,7 +234,23 @@
 }
 
 .gl-input:focus {
-  border-color: var(--gl-accent);
+  border-color: var(--gl-coral);
+  outline: none;
+}
+
+.gl-search-input {
+  background-color: var(--gl-tile-bg);
+  border: 1px solid transparent;
+  color: var(--gl-text);
+}
+
+.gl-search-input::placeholder {
+  color: var(--gl-text-muted);
+}
+
+.gl-search-input:focus {
+  border-color: var(--gl-coral);
+  background-color: var(--gl-surface);
   outline: none;
 }
 
@@ -216,4 +282,3 @@
     display: flex;
   }
 }
-

@@ -661,10 +661,9 @@ export function ItemFormModal({
             </button>
             <button
               type="submit"
-              className="min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold cursor-pointer"
+              className="min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold cursor-pointer text-white"
               style={{
-                backgroundColor: 'var(--gl-accent)',
-                color: 'var(--gl-accent-ink)',
+                backgroundColor: 'var(--gl-coral)',
               }}
             >
               {target.editing ? t.actions.save : t.actions.addItem}

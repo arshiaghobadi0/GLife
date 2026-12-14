@@ -1,13 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
+  Calendar,
   CheckSquare,
+  ChevronDown,
+  ChevronRight,
   Coins,
   Compass,
+  Contrast,
+  Download,
+  Flame,
+  HeartPulse,
+  ListPlus,
+  Moon,
   Plus,
+  Search,
   ShoppingBag,
+  Sprout,
   Sun,
   UserCircle2,
+  X,
 } from 'lucide-react';
 import { AvatarImg } from './components/AvatarImg';
 import { ConfirmModal } from './components/ConfirmModal';
@@ -24,6 +36,7 @@ import { createInitialState, getLocalIsoDate } from './data/seedData';
 import {
   ActionFeedback,
   AppState,
+  Category,
   Habit,
   Language,
   NavTab,
@@ -64,10 +77,14 @@ type PendingConfirm =
   | { kind: 'deleteReward'; reward: RewardItem };
 
 const THEME_CYCLE: ThemeMode[] = ['light', 'dark', 'amoled'];
+const CATEGORIES: Category[] = ['focus', 'health', 'learning', 'mindfulness', 'craft'];
 
 export default function App() {
   const [state, setState] = useState<AppState>(() => loadLocalState());
   const [activeTab, setActiveTab] = useState<NavTab>('today');
+  const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [tagsExpanded, setTagsExpanded] = useState(true);
   const [modalTarget, setModalTarget] = useState<ModalTarget | null>(null);
   const [pendingConfirm, setPendingConfirm] = useState<PendingConfirm | null>(null);
   const [feedback, setFeedback] = useState<ActionFeedback | null>(null);
@@ -259,6 +276,40 @@ export default function App() {
     [todayIso, showBadgeOrFeedback]
   );
 
+  const handleQuickAddHabit = useCallback(
+    (title: string) => {
+      const clean = title.trim();
+      if (!clean) return;
+      handleSaveHabit({
+        title: clean,
+        category: selectedCategory === 'all' ? 'focus' : selectedCategory,
+        difficulty: 'medium',
+        xpReward: 25,
+        coinReward: 15,
+        energyDelta: -10,
+        hpGain: 0,
+      });
+    },
+    [handleSaveHabit, selectedCategory]
+  );
+
+  const handleQuickAddQuest = useCallback(
+    (title: string) => {
+      const clean = title.trim();
+      if (!clean) return;
+      handleSaveQuest({
+        title: clean,
+        category: selectedCategory === 'all' ? 'focus' : selectedCategory,
+        difficulty: 'medium',
+        xpReward: 60,
+        coinReward: 35,
+        energyCost: 15,
+        subtasks: [],
+      });
+    },
+    [handleSaveQuest, selectedCategory]
+  );
+
   const handleSaveReward = useCallback(
     (data: Omit<RewardItem, 'id' | 'redeemedCount' | 'createdAt'>, editingId?: string) => {
       if (editingId) {
@@ -415,31 +466,59 @@ export default function App() {
     });
   }, []);
 
-  const navItems: { id: NavTab; label: string; mobileLabel: string; icon: typeof Sun }[] = [
-    { id: 'today', label: t.nav.today, mobileLabel: t.nav.today, icon: Compass },
+  const remainingHabitsCount = state.habits.filter(
+    (h) => !h.completedDates.includes(todayIso)
+  ).length;
+  const activeQuestsCount = state.quests.filter((q) => !q.completed).length;
+  const totalGrowthItems = state.habits.length + state.quests.length;
+
+  const navItems: {
+    id: NavTab;
+    label: string;
+    mobileLabel: string;
+    icon: typeof Sun;
+    dotColor: string;
+    count: string;
+  }[] = [
+    {
+      id: 'today',
+      label: t.nav.today,
+      mobileLabel: t.nav.today,
+      icon: Compass,
+      dotColor: 'var(--gl-smart-blue)',
+      count: formatNumber(remainingHabitsCount + activeQuestsCount, lang),
+    },
     {
       id: 'quests',
       label: t.nav.quests,
       mobileLabel: lang === 'fa' ? 'مأموریت‌ها' : 'Quests',
       icon: CheckSquare,
+      dotColor: 'var(--gl-smart-green)',
+      count: formatNumber(totalGrowthItems, lang),
     },
     {
       id: 'store',
       label: t.nav.store,
       mobileLabel: lang === 'fa' ? 'فروشگاه' : 'Store',
       icon: ShoppingBag,
+      dotColor: 'var(--gl-smart-amber)',
+      count: formatNumber(state.rewards.length, lang),
     },
     {
       id: 'stats',
       label: t.nav.stats,
       mobileLabel: lang === 'fa' ? 'آمار' : 'Stats',
       icon: BarChart3,
+      dotColor: 'var(--gl-smart-coral)',
+      count: formatNumber(state.unlockedBadgeIds.length, lang),
     },
     {
       id: 'profile',
       label: t.nav.profile,
       mobileLabel: lang === 'fa' ? 'پروفایل' : 'Profile',
       icon: UserCircle2,
+      dotColor: 'var(--gl-text-muted)',
+      count: `${lang === 'fa' ? 'س' : 'Lv'}${formatNumber(player.level, lang)}`,
     },
   ];
 
@@ -450,6 +529,13 @@ export default function App() {
       setModalTarget({ kind: 'reward' });
     } else {
       setModalTarget({ kind: 'quest' });
+    }
+  };
+
+  const handleSelectTag = (cat: Category | 'all') => {
+    setSelectedCategory(cat);
+    if (activeTab !== 'today' && activeTab !== 'quests') {
+      setActiveTab('today');
     }
   };
 
@@ -468,148 +554,396 @@ export default function App() {
     setState((prev) => ({ ...prev, language: prev.language === 'en' ? 'fa' : 'en' }));
   };
 
-  return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen border-e gl-divider gl-nav-surface">
-        <div className="px-6 py-5 flex items-center justify-between border-b gl-divider">
-          <span className="font-display text-xl font-bold tracking-tight text-[var(--gl-text)] whitespace-nowrap">
-            {t.appName}
-          </span>
-          <span className="text-xs font-data text-[var(--gl-text-muted)]">
-            {formatShortDate(todayIso, lang)}
-          </span>
-        </div>
+  const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Contrast;
 
-        {/* Compact Player Identity Summary */}
-        <button
-          type="button"
-          onClick={() => setActiveTab('profile')}
-          aria-label={`${player.name} — ${t.nav.profile}`}
-          className="mx-3 mt-4 p-3 rounded-2xl text-start gl-row-hover transition-colors flex items-center gap-3 cursor-pointer"
-        >
-          <AvatarImg
-            avatarId={player.avatarId}
-            customAvatarSrc={player.customAvatarDataUrl}
-            playerName={player.name}
-            lang={lang}
-            size="md"
-          />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-[var(--gl-text)] truncate">
-              {player.name}
-            </p>
-            <p className="text-xs font-data text-[var(--gl-text-muted)]">
-              {t.vitals.level} {formatNumber(player.level, lang)} ·{' '}
-              {formatNumber(player.coins, lang)} {t.vitals.coins}
-            </p>
-            <div className="mt-1.5 h-1.5 rounded-full bg-[var(--gl-surface-muted)] overflow-hidden">
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${xpPct}%`,
-                  backgroundColor: 'var(--gl-accent)',
-                }}
-              />
+  return (
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--gl-canvas)]">
+      {/* Desktop Floating Rounded Sidebar Card (Apple Reminders / Kanban Aesthetic) */}
+      <aside className="hidden lg:block lg:w-[312px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen p-3.5">
+        <div className="h-full rounded-[26px] gl-sidebar-card flex flex-col overflow-hidden">
+          {/* Sidebar Top Utility Row */}
+          <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="font-display text-lg font-extrabold tracking-tight text-[var(--gl-text)] whitespace-nowrap">
+                {t.appName}
+              </span>
+              <span className="text-[11px] font-data text-[var(--gl-text-muted)] truncate">
+                {formatShortDate(todayIso, lang)}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setModalTarget({ kind: 'habit' })}
+                title={t.actions.newHabit}
+                aria-label={t.actions.newHabit}
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-tile-bg)] transition-colors cursor-pointer"
+              >
+                <ListPlus className="w-[17px] h-[17px]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={cycleTheme}
+                title={t.themes[theme].name}
+                aria-label={lang === 'fa' ? 'تغییر تم نمایش' : 'Cycle visual theme'}
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-tile-bg)] transition-colors cursor-pointer"
+              >
+                <ThemeIcon className="w-[17px] h-[17px]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                aria-label={
+                  lang === 'fa' ? 'تغییر زبان به انگلیسی' : 'Switch language to Persian'
+                }
+                className="h-8 px-2 rounded-full text-[11px] font-bold tracking-wide text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-tile-bg)] transition-colors cursor-pointer"
+              >
+                {lang === 'en' ? 'FA' : 'EN'}
+              </button>
             </div>
           </div>
-        </button>
 
-        {/* Primary Navigation Links */}
-        <nav aria-label="Main navigation" className="flex-1 px-3 py-4 space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
+          {/* Scrollable Sidebar Body */}
+          <div className="flex-1 overflow-y-auto px-3.5 pb-3 space-y-5">
+            {/* 2x2 Vibrant Smart-List Metric Tiles */}
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+              {/* Sky Blue — Today */}
               <button
-                key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
-                aria-current={active ? 'page' : undefined}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
-                style={{
-                  backgroundColor: active ? 'var(--gl-accent-soft)' : 'transparent',
-                  color: active ? 'var(--gl-accent)' : 'var(--gl-text-secondary)',
-                }}
+                onClick={() => setActiveTab('today')}
+                aria-current={activeTab === 'today' ? 'page' : undefined}
+                className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
+                  activeTab === 'today'
+                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#57a4e8]'
+                    : 'hover:brightness-[0.97]'
+                }`}
+                style={{ backgroundColor: 'var(--gl-smart-blue)' }}
               >
-                <Icon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-                <span className="truncate">{item.label}</span>
+                <div className="w-full flex items-start justify-between gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-white/22 flex items-center justify-center shrink-0">
+                    <Calendar className="w-4 h-4 text-white" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-bold font-data leading-none tracking-tight">
+                    {formatNumber(remainingHabitsCount + activeQuestsCount, lang)}
+                  </span>
+                </div>
+                <span className="mt-2 text-xs font-semibold tracking-tight text-white/95 truncate w-full">
+                  {t.sidebar.smartToday}
+                </span>
               </button>
-            );
-          })}
-        </nav>
 
-        {/* Quick Language & Theme Footer Controls */}
-        <div className="p-3 border-t gl-divider flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={lang === 'fa' ? 'تغییر زبان به انگلیسی' : 'Switch language to Persian'}
-            className="flex-1 min-h-[40px] px-3 rounded-xl text-xs font-medium border border-[var(--gl-border)] text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-surface-hover)] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {lang === 'en' ? 'فارسی (FA)' : 'English (EN)'}
-          </button>
-          <button
-            type="button"
-            onClick={cycleTheme}
-            aria-label={lang === 'fa' ? 'تغییر تم نمایش' : 'Cycle visual theme'}
-            title={t.themes[theme].name}
-            className="min-h-[40px] px-3 rounded-xl text-xs font-medium border border-[var(--gl-border)] text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-surface-hover)] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {theme === 'amoled' ? 'AMOLED' : theme === 'dark' ? 'Dark' : 'Light'}
-          </button>
+              {/* Mint Green — Growth */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('quests')}
+                aria-current={activeTab === 'quests' ? 'page' : undefined}
+                className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
+                  activeTab === 'quests'
+                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#63c785]'
+                    : 'hover:brightness-[0.97]'
+                }`}
+                style={{ backgroundColor: 'var(--gl-smart-green)' }}
+              >
+                <div className="w-full flex items-start justify-between gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-white/22 flex items-center justify-center shrink-0">
+                    <Sprout className="w-4 h-4 text-white" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-bold font-data leading-none tracking-tight">
+                    {formatNumber(totalGrowthItems, lang)}
+                  </span>
+                </div>
+                <span className="mt-2 text-xs font-semibold tracking-tight text-white/95 truncate w-full">
+                  {t.sidebar.smartGrowth}
+                </span>
+              </button>
+
+              {/* Coral Red — Your Day / Streak */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('stats')}
+                aria-current={activeTab === 'stats' ? 'page' : undefined}
+                className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
+                  activeTab === 'stats'
+                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#e76d66]'
+                    : 'hover:brightness-[0.97]'
+                }`}
+                style={{ backgroundColor: 'var(--gl-smart-coral)' }}
+              >
+                <div className="w-full flex items-start justify-between gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-white/22 flex items-center justify-center shrink-0">
+                    <Flame className="w-4 h-4 text-white" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-bold font-data leading-none tracking-tight">
+                    {formatNumber(player.currentStreak, lang)}
+                  </span>
+                </div>
+                <span className="mt-2 text-xs font-semibold tracking-tight text-white/95 truncate w-full">
+                  {t.sidebar.smartYourDay}
+                </span>
+              </button>
+
+              {/* Warm Amber — Rewards / Coins */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('store')}
+                aria-current={activeTab === 'store' ? 'page' : undefined}
+                className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
+                  activeTab === 'store'
+                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#f2b35d]'
+                    : 'hover:brightness-[0.97]'
+                }`}
+                style={{ backgroundColor: 'var(--gl-smart-amber)' }}
+              >
+                <div className="w-full flex items-start justify-between gap-2">
+                  <span className="w-7 h-7 rounded-lg bg-white/22 flex items-center justify-center shrink-0">
+                    <Coins className="w-4 h-4 text-white" aria-hidden="true" />
+                  </span>
+                  <span className="text-xl font-bold font-data leading-none tracking-tight">
+                    {formatNumber(player.coins, lang)}
+                  </span>
+                </div>
+                <span className="mt-2 text-xs font-semibold tracking-tight text-white/95 truncate w-full">
+                  {t.sidebar.smartRewards}
+                </span>
+              </button>
+            </div>
+
+            {/* My Lists Navigation Section */}
+            <nav aria-label={t.sidebar.myLists} className="space-y-1">
+              <p className="px-2 pb-1 text-xs font-semibold text-[var(--gl-text-muted)]">
+                {t.sidebar.myLists}
+              </p>
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`w-full min-h-[40px] px-2 py-1.5 rounded-xl flex items-center gap-2.5 text-[13.5px] transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[var(--gl-tile-bg)] font-bold text-[var(--gl-text)]'
+                        : 'font-medium text-[var(--gl-text-secondary)] hover:bg-[var(--gl-tile-bg)] hover:text-[var(--gl-text)]'
+                    }`}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white"
+                      style={{ backgroundColor: item.dotColor }}
+                    >
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="flex-1 text-start truncate">{item.label}</span>
+                    <span className="text-xs font-data text-[var(--gl-text-muted)] shrink-0">
+                      {item.count}
+                    </span>
+                    <ChevronRight
+                      className="w-3.5 h-3.5 text-[var(--gl-text-muted)]/70 rtl:rotate-180 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Collapsible Interactive Tags Section */}
+            <div className="pt-2 border-t gl-divider">
+              <button
+                type="button"
+                onClick={() => setTagsExpanded((v) => !v)}
+                aria-expanded={tagsExpanded}
+                className="w-full px-2 py-1.5 flex items-center justify-between text-xs font-semibold text-[var(--gl-text-muted)] hover:text-[var(--gl-text)] transition-colors cursor-pointer"
+              >
+                <span>{t.sidebar.tags}</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    tagsExpanded ? 'rotate-0' : '-rotate-90 rtl:rotate-90'
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {tagsExpanded && (
+                <div
+                  role="group"
+                  aria-label={t.sidebar.tags}
+                  className="mt-1.5 px-1 flex flex-wrap gap-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTag('all')}
+                    aria-pressed={selectedCategory === 'all'}
+                    className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                      selectedCategory === 'all'
+                        ? 'bg-[var(--gl-coral)] text-white'
+                        : 'bg-[var(--gl-tile-bg)] text-[var(--gl-text-secondary)] hover:bg-[var(--gl-tile-hover)] hover:text-[var(--gl-text)]'
+                    }`}
+                  >
+                    {t.sidebar.allTags}
+                  </button>
+                  {CATEGORIES.map((cat) => {
+                    const active = selectedCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => handleSelectTag(cat)}
+                        aria-pressed={active}
+                        className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[var(--gl-coral)] text-white'
+                            : 'bg-[var(--gl-tile-bg)] text-[var(--gl-text-secondary)] hover:bg-[var(--gl-tile-hover)] hover:text-[var(--gl-text)]'
+                        }`}
+                      >
+                        #{t.categories[cat]}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Compact Player Mini-Footer */}
+          <div className="px-3.5 py-3 border-t gl-divider">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              aria-label={`${player.name} — ${t.nav.profile}`}
+              className="w-full p-2 rounded-2xl text-start hover:bg-[var(--gl-tile-bg)] transition-colors flex items-center gap-2.5 cursor-pointer"
+            >
+              <AvatarImg
+                avatarId={player.avatarId}
+                customAvatarSrc={player.customAvatarDataUrl}
+                playerName={player.name}
+                lang={lang}
+                size="sm"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[var(--gl-text)] truncate">
+                    {player.name}
+                  </p>
+                  <span className="text-[11px] font-data text-[var(--gl-text-muted)] shrink-0">
+                    {t.vitals.level} {formatNumber(player.level, lang)}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-1.5 rounded-full bg-[var(--gl-tile-bg)] overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${xpPct}%`,
+                      backgroundColor: 'var(--gl-coral)',
+                    }}
+                  />
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Main Content Area */}
+      {/* Main Workspace Canvas */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar (Desktop contextual header & Mobile compact 52px bar) */}
-        <header className="sticky top-0 z-30 h-[52px] lg:h-16 px-4 sm:px-6 lg:px-8 border-b gl-divider gl-nav-surface flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="lg:hidden font-display text-lg font-bold tracking-tight text-[var(--gl-text)] whitespace-nowrap shrink-0">
+        {/* Clean Minimal Top Toolbar */}
+        <header className="sticky top-0 z-30 h-[52px] lg:h-16 px-4 sm:px-6 lg:px-8 gl-nav-surface border-b lg:border-b-0 gl-divider flex items-center justify-between gap-3">
+          {/* Left/Start: Mobile Brand + Desktop Contextual Actions */}
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="lg:hidden font-display text-lg font-extrabold tracking-tight text-[var(--gl-text)] whitespace-nowrap shrink-0">
               {t.appName}
             </span>
-            <span className="hidden lg:inline text-sm font-medium text-[var(--gl-text-secondary)] truncate">
-              {navItems.find((n) => n.id === activeTab)?.label}
-            </span>
+
+            <div className="hidden lg:flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleRest}
+                title={t.actions.rest}
+                aria-label={t.actions.rest}
+                className="min-h-[36px] px-3 rounded-xl text-xs font-medium text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-tile-bg)] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <HeartPulse className="w-4 h-4 text-[var(--gl-energy)]" aria-hidden="true" />
+                <span>{lang === 'fa' ? 'استراحت' : 'Rest'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                title={t.actions.exportData}
+                aria-label={t.actions.exportData}
+                className="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--gl-text-secondary)] hover:text-[var(--gl-text)] hover:bg-[var(--gl-tile-bg)] transition-colors cursor-pointer"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              {selectedCategory !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  className="min-h-[32px] px-2.5 rounded-lg text-xs font-medium bg-[var(--gl-coral-soft)] text-[var(--gl-coral)] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                >
+                  <span>#{t.categories[selectedCategory]}</span>
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Right/End: Live Search Input (matching reference's rounded search field) */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('store')}
               aria-label={`${t.vitals.coins}: ${player.coins}`}
-              className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-data font-semibold text-[var(--gl-coin)] bg-[var(--gl-coin-soft)] whitespace-nowrap"
+              className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-data font-semibold text-[var(--gl-coin)] bg-[var(--gl-coin-soft)] whitespace-nowrap"
             >
               <Coins className="w-3.5 h-3.5" aria-hidden="true" />
               {formatNumber(player.coins, lang)}
             </button>
 
-            <button
-              type="button"
-              onClick={handlePrimaryAction}
-              className="min-h-[38px] lg:min-h-[40px] px-3.5 lg:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              style={{
-                backgroundColor: 'var(--gl-accent)',
-                color: 'var(--gl-accent-ink)',
-              }}
-            >
-              <Plus className="w-4 h-4" aria-hidden="true" />
-              <span>{primaryActionLabel}</span>
-            </button>
+            <div className="relative w-36 sm:w-56 lg:w-64">
+              <Search
+                className="w-4 h-4 text-[var(--gl-text-muted)] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t.sidebar.searchPlaceholder}
+                aria-label={t.questsPage.searchPlaceholder}
+                className="w-full h-9 ps-9 pe-7 rounded-xl text-xs sm:text-sm gl-search-input transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label={t.sidebar.clearFilters}
+                  className="absolute top-1/2 -translate-y-1/2 end-2 w-5 h-5 rounded-full flex items-center justify-center text-[var(--gl-text-muted)] hover:text-[var(--gl-text)] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </header>
 
         {/* Active Screen Viewport */}
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+        <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-2 pb-28 lg:pb-16">
           {activeTab === 'today' && (
             <TodayView
               state={state}
               todayIso={todayIso}
+              selectedCategory={selectedCategory}
+              searchQuery={searchQuery}
+              onClearCategory={() => setSelectedCategory('all')}
               onToggleHabit={handleToggleHabit}
               onSetbackHabit={handleSetbackHabit}
               onToggleSubtask={handleToggleSubtask}
               onCompleteQuest={handleCompleteQuest}
+              onQuickAddHabit={handleQuickAddHabit}
+              onQuickAddQuest={handleQuickAddQuest}
               onRest={handleRest}
               onOpenNewHabit={() => setModalTarget({ kind: 'habit' })}
               onOpenNewQuest={() => setModalTarget({ kind: 'quest' })}
@@ -622,10 +956,16 @@ export default function App() {
             <QuestsHabitsView
               state={state}
               todayIso={todayIso}
+              selectedCategory={selectedCategory}
+              searchQuery={searchQuery}
+              onSelectCategory={setSelectedCategory}
               onToggleHabit={handleToggleHabit}
               onToggleSubtask={handleToggleSubtask}
               onCompleteQuest={handleCompleteQuest}
+              onQuickAddHabit={handleQuickAddHabit}
+              onQuickAddQuest={handleQuickAddQuest}
               onOpenNewHabit={() => setModalTarget({ kind: 'habit' })}
+              onOpenNewQuest={() => setModalTarget({ kind: 'quest' })}
               onEditHabit={(habit) => setModalTarget({ kind: 'habit', editing: habit })}
               onEditQuest={(quest) => setModalTarget({ kind: 'quest', editing: quest })}
               onDeleteHabit={(habit) => setPendingConfirm({ kind: 'deleteHabit', habit })}
@@ -636,6 +976,7 @@ export default function App() {
           {activeTab === 'store' && (
             <RewardsView
               state={state}
+              searchQuery={searchQuery}
               onRedeem={handleRedeemReward}
               onEditReward={(reward) => setModalTarget({ kind: 'reward', editing: reward })}
               onDeleteReward={(reward) => setPendingConfirm({ kind: 'deleteReward', reward })}
@@ -707,6 +1048,21 @@ export default function App() {
         </main>
       </div>
 
+      {/* Signature Floating Circular Coral-Red '+' Action Button (matching reference bottom-right FAB) */}
+      <button
+        type="button"
+        onClick={handlePrimaryAction}
+        title={primaryActionLabel}
+        aria-label={primaryActionLabel}
+        className="fixed bottom-[76px] lg:bottom-7 end-5 lg:end-8 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+        style={{
+          backgroundColor: 'var(--gl-coral)',
+          color: 'var(--gl-coral-ink)',
+        }}
+      >
+        <Plus className="w-6 h-6" strokeWidth={2.5} aria-hidden="true" />
+      </button>
+
       {/* Mobile Bottom Tab Bar (60px height — combined with 52px top bar = 112px / 844px = 13.2% < 15% cap) */}
       <nav
         aria-label="Mobile navigation"
@@ -723,7 +1079,7 @@ export default function App() {
               aria-current={active ? 'page' : undefined}
               className="h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-1 cursor-pointer"
               style={{
-                color: active ? 'var(--gl-accent)' : 'var(--gl-text-muted)',
+                color: active ? 'var(--gl-coral)' : 'var(--gl-text-muted)',
               }}
             >
               <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
