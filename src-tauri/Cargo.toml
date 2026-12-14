@@ -1,6 +1,6 @@
 [package]
 name = "glife"
-version = "1.0.0"
+version = "1.0.1"
 description = "GLife — Offline-first bilingual daily habits, quests, XP, coins, and personal rewards app."
 authors = ["GLife Contributors"]
 license = "MIT"

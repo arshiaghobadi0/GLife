@@ -51,7 +51,12 @@ jobs:
           set -euo pipefail
           VERSION=$(node -p "require('./package.json').version")
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${{ inputs.tag_name }}" ]; then
-            TAG="${{ inputs.tag_name }}"
+            RAW_TAG="${{ inputs.tag_name }}"
+            if [[ "$RAW_TAG" == v* ]]; then
+              TAG="$RAW_TAG"
+            else
+              TAG="v${RAW_TAG}"
+            fi
           elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             TAG="${GITHUB_REF_NAME}"
           else

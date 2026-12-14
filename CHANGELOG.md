@@ -7,13 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
 ### Added
-- Automated GitHub Dependabot updates for `npm`, `cargo` (`src-tauri`), and `github-actions`.
-- CodeQL SAST security scanning workflow for TypeScript/JavaScript and Rust.
-- Automated multi-OS GitHub Release publishing with version parity checks and categorized release notes.
+- Desktop Launch on Startup (`tauri-plugin-autostart`) with an in-app toggle switch in Profile & Themes.
+- Floating rounded sidebar with 2×2 smart-list metric tiles, "My Lists" navigation, collapsible category tags, live global search, inline column quick-add, and floating coral `+` action button.
+- Unified multi-platform GitHub Release workflow (Linux `.deb`/`.rpm`/`.AppImage`, Windows `.msi`/`-setup.exe`, macOS `arm64`/`x64` `.dmg`, and Android multi-ABI APKs with consolidated `SHA256SUMS.txt`).
+- Automated GitHub Dependabot updates (`npm`, `cargo`, `github-actions`) and CodeQL SAST security scanning.
 
 ### Changed
-- Upgraded CI workflow with dependency caching (`npm` and `Swatinem/rust-cache`), concurrency cancellation, least-privilege permissions, and production dependency auditing.
+- Redesigned Today and Quests & Habits workspaces into a 3-column board with circular check buttons and priority markers across Light, Dark, and AMOLED themes and English/Persian RTL.
+- Upgraded CI workflow with dependency caching, concurrency cancellation, least-privilege permissions, and production dependency auditing.
 - Rewrote `README.md` and `README.fa.md` with project icon header, badges, and GitHub Flavored Markdown admonitions.
 
 ## [1.0.0] - 2026-12-08
@@ -27,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Native Desktop & Mobile wrapper using **Tauri v2 + Rust** (`src-tauri/`) with local OS app-data JSON backup support.
 - Core game engine unit tests (`node:test`) and Rust backend unit tests (`cargo test`).
 
-[Unreleased]: https://github.com/arshiaghobadi0/GLife/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/arshiaghobadi0/GLife/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/arshiaghobadi0/GLife/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/arshiaghobadi0/GLife/releases/tag/v1.0.0

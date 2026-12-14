@@ -1,7 +1,7 @@
 {
   "name": "glife",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn daily habits and meaningful achievements into an exciting journey of growth. Offline-first bilingual (English & Persian) gamified habit and quest tracker.",
   "license": "MIT",
   "keywords": [
