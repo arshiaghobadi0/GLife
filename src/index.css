@@ -92,9 +92,9 @@
   --gl-surface: #090b0f;
   --gl-surface-muted: #12161e;
   --gl-surface-hover: #191f2a;
-  --gl-sidebar-bg: #080a0e;
+  --gl-sidebar-bg: #0d1016;
   --gl-sidebar-border: #1e2532;
-  --gl-sidebar-shadow: 0 0 0 1px #1e2532;
+  --gl-sidebar-shadow: none;
   --gl-tile-bg: #11151d;
   --gl-tile-hover: #181e29;
   --gl-border: #1e2532;

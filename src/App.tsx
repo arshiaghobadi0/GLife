@@ -560,7 +560,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--gl-canvas)]">
       {/* Desktop Floating Rounded Sidebar Card (Apple Reminders / Kanban Aesthetic) */}
       <aside className="hidden lg:block lg:w-[312px] lg:shrink-0 lg:sticky lg:top-0 lg:h-screen p-3.5">
-        <div className="h-full rounded-[26px] gl-sidebar-card flex flex-col overflow-hidden">
+        <div className="h-full rounded-[26px] gl-sidebar-card !border-0 flex flex-col overflow-hidden">
           {/* Sidebar Top Utility Row */}
           <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
             <div className="flex items-baseline gap-2 min-w-0">
@@ -615,8 +615,8 @@ export default function App() {
                 aria-current={activeTab === 'today' ? 'page' : undefined}
                 className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
                   activeTab === 'today'
-                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#57a4e8]'
-                    : 'hover:brightness-[0.97]'
+                    ? 'shadow-md'
+                    : 'opacity-90 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: 'var(--gl-smart-blue)' }}
               >
@@ -640,8 +640,8 @@ export default function App() {
                 aria-current={activeTab === 'quests' ? 'page' : undefined}
                 className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
                   activeTab === 'quests'
-                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#63c785]'
-                    : 'hover:brightness-[0.97]'
+                    ? 'shadow-md'
+                    : 'opacity-90 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: 'var(--gl-smart-green)' }}
               >
@@ -665,8 +665,8 @@ export default function App() {
                 aria-current={activeTab === 'stats' ? 'page' : undefined}
                 className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
                   activeTab === 'stats'
-                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#e76d66]'
-                    : 'hover:brightness-[0.97]'
+                    ? 'shadow-md'
+                    : 'opacity-90 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: 'var(--gl-smart-coral)' }}
               >
@@ -690,8 +690,8 @@ export default function App() {
                 aria-current={activeTab === 'store' ? 'page' : undefined}
                 className={`rounded-[16px] p-3 text-white text-start flex flex-col justify-between min-h-[78px] transition-all cursor-pointer ${
                   activeTab === 'store'
-                    ? 'ring-2 ring-offset-2 ring-offset-[var(--gl-sidebar-bg)] ring-[#f2b35d]'
-                    : 'hover:brightness-[0.97]'
+                    ? 'shadow-md'
+                    : 'opacity-90 hover:opacity-100'
                 }`}
                 style={{ backgroundColor: 'var(--gl-smart-amber)' }}
               >
